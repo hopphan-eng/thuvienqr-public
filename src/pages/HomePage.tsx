@@ -12,8 +12,15 @@ import { ProductCard } from '../components/ProductCard';
 import { CtaBanner } from '../components/CtaBanner';
 import { BRAND, ECOSYSTEM_BENEFITS, ECOSYSTEM_PILLARS } from '../data/ecosystemContent';
 import { getDevelopingProducts, getFeaturedProducts } from '../data/products';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function HomePage() {
+  usePageMeta({
+    title: 'Hệ sinh thái phần mềm giáo dục – Phan Hợp | Công nghệ đồng hành cùng giáo dục',
+    description:
+      'Cổng thông tin trung tâm của Hệ sinh thái phần mềm giáo dục – Phan Hợp. Công nghệ đồng hành cùng giáo dục.',
+  });
+
   const featuredProducts = getFeaturedProducts();
   const developingProducts = getDevelopingProducts();
 

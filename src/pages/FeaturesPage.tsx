@@ -3,8 +3,15 @@ import { ArrowLeft, CheckCircle2, Layers, Sparkles } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { CtaBanner } from '../components/CtaBanner';
 import { FEATURE_GROUPS } from '../data/siteContent';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function FeaturesPage() {
+  usePageMeta({
+    title: 'Tính năng Thư viện QR THCS',
+    description:
+      'Chi tiết 7 nhóm tính năng cốt lõi của sản phẩm Thư viện QR THCS thuộc Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+  });
+
   return (
     <div>
       <PageHero

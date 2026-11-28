@@ -8,6 +8,7 @@ import {
   PRODUCT_CATEGORIES,
 } from '../data/products';
 import type { ProductCategory, ProductStatus } from '../types/product';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 type StatusFilter = 'all' | ProductStatus;
 
@@ -18,6 +19,12 @@ const STATUS_FILTERS: { id: StatusFilter; label: string }[] = [
 ];
 
 export function ProductsPage() {
+  usePageMeta({
+    title: 'Danh mục sản phẩm',
+    description:
+      'Khám phá các sản phẩm phần mềm giáo dục độc lập thuộc Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+  });
+
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'all'>('all');
   const [selectedStatus, setSelectedStatus] = useState<StatusFilter>('all');
 

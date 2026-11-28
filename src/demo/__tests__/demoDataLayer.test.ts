@@ -16,6 +16,7 @@ import {
   getLoanStatusCounts,
   initDemoDataset,
   isCopyAvailable,
+  isLocalStorageAvailable,
   isValidDemoDataset,
   loadDemoDataset,
   processReturnTransaction,
@@ -461,5 +462,30 @@ describe('8. Thực thi nghiệp vụ mượn, trả, lưu trữ sau tải lại
     expect(rejected.ok).toBe(false);
     expect(rejected.issues.length).toBeGreaterThan(0);
     expect(rejected.dataset).toBe(initial);
+  });
+
+  it('hoạt động an toàn không sập khi trình duyệt chặn hoặc lỗi localStorage', () => {
+    const blockedStorage: StorageLike = {
+      getItem: () => {
+        throw new Error('SecurityError: localStorage is blocked');
+      },
+      setItem: () => {
+        throw new Error('QuotaExceededError: storage blocked');
+      },
+      removeItem: () => {
+        throw new Error('SecurityError: storage blocked');
+      },
+    };
+
+    expect(isLocalStorageAvailable(blockedStorage)).toBe(false);
+
+    const initialized = initDemoDataset(blockedStorage, FIXED_DATE);
+    expect(initialized.books).toHaveLength(120);
+    expect(initialized.loans).toHaveLength(45);
+
+    const saved = saveDemoDataset(initialized, blockedStorage, FIXED_DATE);
+    expect(saved.books).toHaveLength(120);
+
+    expect(() => clearDemoDataset(blockedStorage)).not.toThrow();
   });
 });

@@ -13,8 +13,15 @@ import { SectionHeader } from '../components/SectionHeader';
 import { CtaBanner } from '../components/CtaBanner';
 import { BRAND, ECOSYSTEM_BENEFITS, ECOSYSTEM_PILLARS } from '../data/ecosystemContent';
 import { getSortedProducts } from '../data/products';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function EcosystemPage() {
+  usePageMeta({
+    title: 'Giới thiệu hệ sinh thái',
+    description:
+      'Tìm hiểu định hướng phát triển, kiến trúc sản phẩm độc lập và các giá trị giáo dục của Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+  });
+
   const products = getSortedProducts();
 
   return (

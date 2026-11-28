@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function NotFoundPage() {
+  usePageMeta({
+    title: 'Không tìm thấy trang (404)',
+    description: 'Đường dẫn yêu cầu không tồn tại trong cổng thông tin Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+  });
+
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center px-4 py-20 text-center sm:px-6">
       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">

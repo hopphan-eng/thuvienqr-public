@@ -11,6 +11,7 @@ import {
   User,
 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 interface ContactFormState {
   fullName: string;
@@ -29,6 +30,12 @@ const INITIAL_FORM_STATE: ContactFormState = {
 };
 
 export function ContactPage() {
+  usePageMeta({
+    title: 'Liên hệ',
+    description:
+      'Trang liên hệ và trao đổi thông tin về các sản phẩm trong Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+  });
+
   const [formData, setFormData] = useState<ContactFormState>(INITIAL_FORM_STATE);
   const [submittedNotice, setSubmittedNotice] = useState(false);
 

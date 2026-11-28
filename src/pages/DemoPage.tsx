@@ -11,8 +11,15 @@ import { PageHero } from '../components/PageHero';
 import { SectionHeader } from '../components/SectionHeader';
 import { DEMO_PREVIEW_ITEMS } from '../data/siteContent';
 import { CATEGORY_LABELS, getSortedProducts } from '../data/products';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function DemoPage() {
+  usePageMeta({
+    title: 'Trải nghiệm sản phẩm',
+    description:
+      'Truy cập các sản phẩm đang hoạt động và mở Phòng trải nghiệm nghiệp vụ thủ thư Thư viện QR THCS trên dữ liệu mô phỏng độc lập.',
+  });
+
   const accessibleProducts = getSortedProducts().filter(
     (product) => product.allowExternalAccess && product.websiteUrl,
   );

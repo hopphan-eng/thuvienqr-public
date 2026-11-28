@@ -4,8 +4,15 @@ import { BookOpen, CheckCircle2, Compass, Info } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { CtaBanner } from '../components/CtaBanner';
 import { GUIDE_ROLES, type GuideRoleGroup } from '../data/siteContent';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function GuidePage() {
+  usePageMeta({
+    title: 'Hướng dẫn sử dụng',
+    description:
+      'Hướng dẫn tiếp cận Hệ sinh thái phần mềm giáo dục – Phan Hợp và quy trình sử dụng Thư viện QR THCS theo từng nhóm người dùng.',
+  });
+
   const [selectedRoleId, setSelectedRoleId] = useState<GuideRoleGroup['id']>('librarian');
 
   const activeRole =

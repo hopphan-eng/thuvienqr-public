@@ -1,11 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  DEMO_STORAGE_NAMESPACE,
   getLoanStatusCounts,
+  isLocalStorageAvailable,
+  isValidDemoDataset,
   loadDemoDataset,
   resetDemoDataset,
   saveDemoDataset,
   type DemoDataset,
 } from '../demo';
+import { usePageMeta } from '../hooks/usePageMeta';
 import { DemoRoomLayout } from '../components/demo/DemoRoomLayout';
 import { DashboardTab } from '../components/demo/DashboardTab';
 import { BooksTab } from '../components/demo/BooksTab';
@@ -18,10 +22,49 @@ import { ReportsTab } from '../components/demo/ReportsTab';
 import type { DemoNotice, DemoTabId } from '../components/demo/demoLabels';
 
 export function LibraryDemoRoomPage() {
+  usePageMeta({
+    title: 'Phòng trải nghiệm Thư viện QR THCS',
+    description:
+      'Phòng trải nghiệm nghiệp vụ thủ thư Thư viện QR THCS trên dữ liệu mô phỏng độc lập thuộc Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+  });
+
   const [dataset, setDataset] = useState<DemoDataset>(() => loadDemoDataset());
   const [activeTab, setActiveTab] = useState<DemoTabId>('dashboard');
   const [returnTargetLoanId, setReturnTargetLoanId] = useState<string | null>(null);
-  const [notice, setNotice] = useState<DemoNotice | null>(null);
+  const [notice, setNotice] = useState<DemoNotice | null>(() =>
+    isLocalStorageAvailable()
+      ? null
+      : {
+          type: 'warning',
+          title: 'Trình duyệt đang chặn lưu trữ cục bộ (localStorage)',
+          message:
+            'Phòng trải nghiệm vẫn hoạt động bình thường trên bộ nhớ tạm của phiên hiện tại, nhưng dữ liệu mô phỏng sẽ được tạo lại khi bạn tải lại trang.',
+        },
+  );
+
+  // Đồng bộ dữ liệu khi nhiều tab cùng mở Phòng trải nghiệm
+  useEffect(() => {
+    const handleStorageSync = (event: StorageEvent) => {
+      if (event.key !== DEMO_STORAGE_NAMESPACE) return;
+
+      if (!event.newValue) {
+        setDataset(loadDemoDataset());
+        return;
+      }
+
+      try {
+        const parsed: unknown = JSON.parse(event.newValue);
+        if (isValidDemoDataset(parsed)) {
+          setDataset(parsed);
+        }
+      } catch {
+        setDataset(loadDemoDataset());
+      }
+    };
+
+    window.addEventListener('storage', handleStorageSync);
+    return () => window.removeEventListener('storage', handleStorageSync);
+  }, []);
 
   const overdueCount = useMemo(() => getLoanStatusCounts(dataset).overdue, [dataset]);
 

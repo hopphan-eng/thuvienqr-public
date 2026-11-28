@@ -12,10 +12,33 @@ export interface StorageLike {
 }
 
 function getDefaultStorage(): StorageLike | null {
-  if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis && globalThis.localStorage) {
-    return globalThis.localStorage;
+  try {
+    if (
+      typeof globalThis !== 'undefined' &&
+      'localStorage' in globalThis &&
+      globalThis.localStorage
+    ) {
+      return globalThis.localStorage;
+    }
+    return null;
+  } catch {
+    return null;
   }
-  return null;
+}
+
+export function isLocalStorageAvailable(storage?: StorageLike | null): boolean {
+  const targetStorage = storage === undefined ? getDefaultStorage() : storage;
+  if (!targetStorage) return false;
+
+  const probeKey = `${DEMO_STORAGE_NAMESPACE}__probe`;
+  try {
+    targetStorage.setItem(probeKey, '1');
+    const readBack = targetStorage.getItem(probeKey);
+    targetStorage.removeItem(probeKey);
+    return readBack === '1';
+  } catch {
+    return false;
+  }
 }
 
 function isObjectRecord(value: unknown): value is Record<string, unknown> {
@@ -51,7 +74,6 @@ export function isValidDemoDataset(data: unknown): data is DemoDataset {
   const bookCopies = data.bookCopies as unknown[];
   const libraryCards = data.libraryCards as unknown[];
 
-  // Basic structural sanity checks on records when arrays are populated
   for (const book of books) {
     if (!isObjectRecord(book) || !isNonEmptyString(book.id) || !isNonEmptyString(book.title)) {
       return false;
@@ -120,7 +142,11 @@ export function saveDemoDataset(
 
   const targetStorage = storage === undefined ? getDefaultStorage() : storage;
   if (targetStorage) {
-    targetStorage.setItem(DEMO_STORAGE_NAMESPACE, JSON.stringify(updatedDataset));
+    try {
+      targetStorage.setItem(DEMO_STORAGE_NAMESPACE, JSON.stringify(updatedDataset));
+    } catch {
+      // Nếu trình duyệt chặn hoặc đầy localStorage, vẫn trả về dataset hợp lệ ở chế độ bộ nhớ tạm
+    }
   }
 
   return updatedDataset;
@@ -157,6 +183,10 @@ export function resetDemoDataset(
 export function clearDemoDataset(storage?: StorageLike | null): void {
   const targetStorage = storage === undefined ? getDefaultStorage() : storage;
   if (targetStorage) {
-    targetStorage.removeItem(DEMO_STORAGE_NAMESPACE);
+    try {
+      targetStorage.removeItem(DEMO_STORAGE_NAMESPACE);
+    } catch {
+      // Bỏ qua an toàn khi localStorage bị chặn
+    }
   }
 }

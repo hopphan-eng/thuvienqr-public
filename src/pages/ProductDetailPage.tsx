@@ -22,10 +22,16 @@ import {
 } from '../data/siteContent';
 import { SectionHeader } from '../components/SectionHeader';
 import { NotFoundPage } from './NotFoundPage';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const product = slug ? getProductBySlug(slug) : undefined;
+
+  usePageMeta({
+    title: product ? product.name : 'Không tìm thấy sản phẩm',
+    description: product?.shortDescription,
+  });
 
   if (!product) {
     return <NotFoundPage />;
