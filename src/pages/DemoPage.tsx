@@ -1,11 +1,9 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
   Database,
   ExternalLink,
-  Info,
   PlayCircle,
   ShieldCheck,
 } from 'lucide-react';
@@ -15,7 +13,6 @@ import { DEMO_PREVIEW_ITEMS } from '../data/siteContent';
 import { CATEGORY_LABELS, getSortedProducts } from '../data/products';
 
 export function DemoPage() {
-  const [showStatusNotice, setShowStatusNotice] = useState(false);
   const accessibleProducts = getSortedProducts().filter(
     (product) => product.allowExternalAccess && product.websiteUrl,
   );
@@ -89,13 +86,14 @@ export function DemoPage() {
               </div>
 
               <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Phòng trải nghiệm nghiệp vụ thủ thư (đang chuẩn bị)
+                Phòng trải nghiệm nghiệp vụ thủ thư Thư viện QR THCS
               </h2>
 
               <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Riêng với sản phẩm <strong>Thư viện QR THCS</strong>, cổng thông tin sẽ tích hợp
-                một <strong>môi trường dữ liệu mô phỏng độc lập</strong> giúp thủ thư và nhà trường
-                thao tác thử quy trình mượn – trả mã QR mà không cần tài khoản hay dữ liệu thật.
+                Thao tác trực tiếp các nghiệp vụ quản lý sách, bạn đọc, mượn – trả, theo dõi quá
+                hạn, tra cứu mã QR và báo cáo trên{' '}
+                <strong>môi trường dữ liệu mô phỏng độc lập</strong> mà không cần đăng nhập hay
+                làm ảnh hưởng đến dữ liệu thật.
               </p>
 
               <div className="mt-5 space-y-2.5 rounded-2xl border border-blue-100 bg-blue-50/50 p-4 text-sm text-slate-700">
@@ -116,15 +114,14 @@ export function DemoPage() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowStatusNotice(true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+                <Link
+                  to="/demo/thuvien-qr"
+                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
                 >
                   <PlayCircle className="h-4 w-4" aria-hidden="true" />
                   Bắt đầu trải nghiệm
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                </Link>
                 <Link
                   to="/guide"
                   className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
@@ -133,32 +130,6 @@ export function DemoPage() {
                   Xem hướng dẫn trước
                 </Link>
               </div>
-
-              {showStatusNotice && (
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="mt-5 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900"
-                >
-                  <div className="flex items-start gap-3">
-                    <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
-                    <div>
-                      <p className="font-semibold">
-                        Phòng trải nghiệm nghiệp vụ Thư viện QR sẽ được triển khai ở giai đoạn tiếp
-                        theo
-                      </p>
-                      <p className="mt-1 leading-relaxed text-blue-800">
-                        Ở giai đoạn hiện tại, chức năng mô phỏng nghiệp vụ thủ thư chưa được xây
-                        dựng. Bạn có thể tham khảo chi tiết{' '}
-                        <Link to="/features" className="font-semibold underline hover:text-blue-950">
-                          7 nhóm tính năng Thư viện QR THCS
-                        </Link>{' '}
-                        hoặc mở các sản phẩm đang hoạt động phía trên.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
 
             <div className="lg:col-span-6">

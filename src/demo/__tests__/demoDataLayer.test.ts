@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   clearDemoDataset,
+  createBorrowTransaction,
   createSeedDataset,
   DEMO_SCHEMA_VERSION,
   DEMO_STORAGE_NAMESPACE,
@@ -17,6 +18,7 @@ import {
   isCopyAvailable,
   isValidDemoDataset,
   loadDemoDataset,
+  processReturnTransaction,
   resetDemoDataset,
   saveDemoDataset,
   searchBooks,
@@ -349,5 +351,115 @@ describe('7. Tính độc lập của namespace demo', () => {
     expect(storage.getItem('other_app_settings')).toBe('{"theme":"light"}');
     expect(storage.getItem('eduthcs_cache_v1')).toBe('preserve-me');
     expect(storage.keys()).toEqual(['other_app_settings', 'eduthcs_cache_v1']);
+  });
+});
+
+describe('8. Thực thi nghiệp vụ mượn, trả, lưu trữ sau tải lại và đặt lại', () => {
+  it('thực hiện mượn hợp lệ, lưu localStorage, đọc lại nhất quán và trả sách thành công', () => {
+    const storage = new MemoryStorage();
+    const initial = initDemoDataset(storage, FIXED_DATE);
+
+    const eligibleCard = initial.libraryCards.find((card) => {
+      const details = getCardHolderDetails(initial, card.id, FIXED_DATE);
+      return (
+        card.status === 'active' &&
+        details !== null &&
+        details.activeBorrowedItemCount === 0 &&
+        details.overdueLoanCount === 0
+      );
+    });
+    const availableCopies = initial.bookCopies
+      .filter((copy) => isCopyAvailable(initial, copy.id))
+      .slice(0, 2);
+
+    expect(eligibleCard).toBeDefined();
+    expect(availableCopies).toHaveLength(2);
+
+    const borrowResult = createBorrowTransaction(
+      initial,
+      {
+        cardId: eligibleCard!.id,
+        copyIds: availableCopies.map((copy) => copy.id),
+        borrowedAt: '2026-11-28T08:00:00.000Z',
+        dueAt: '2026-12-12T08:00:00.000Z',
+      },
+      'Mượn kiểm thử Giai đoạn 4',
+      FIXED_DATE,
+    );
+
+    expect(borrowResult.ok).toBe(true);
+    expect(borrowResult.loan).toBeDefined();
+    expect(borrowResult.dataset.loans).toHaveLength(46);
+    expect(validateDatasetIntegrity(borrowResult.dataset).valid).toBe(true);
+    expect(isCopyAvailable(borrowResult.dataset, availableCopies[0].id)).toBe(false);
+
+    // Giả lập lưu & tải lại trang
+    saveDemoDataset(borrowResult.dataset, storage, FIXED_DATE);
+    const reloadedAfterBorrow = loadDemoDataset(storage, FIXED_DATE);
+    expect(reloadedAfterBorrow.loans).toHaveLength(46);
+    expect(
+      reloadedAfterBorrow.bookCopies.find((copy) => copy.id === availableCopies[0].id)?.status,
+    ).toBe('borrowed');
+
+    // Trả 1 cuốn trước (trả từng phần)
+    const partialReturn = processReturnTransaction(
+      reloadedAfterBorrow,
+      {
+        loanId: borrowResult.loan!.id,
+        copyIds: [availableCopies[0].id],
+        returnedAt: '2026-12-01T08:00:00.000Z',
+        returnCondition: 'fair',
+      },
+      FIXED_DATE,
+    );
+    expect(partialReturn.ok).toBe(true);
+    expect(partialReturn.loan?.status).toBe('active');
+    expect(isCopyAvailable(partialReturn.dataset, availableCopies[0].id)).toBe(true);
+    expect(isCopyAvailable(partialReturn.dataset, availableCopies[1].id)).toBe(false);
+    expect(validateDatasetIntegrity(partialReturn.dataset).valid).toBe(true);
+
+    // Trả nốt cuốn còn lại -> phiếu chuyển sang returned
+    const finalReturn = processReturnTransaction(
+      partialReturn.dataset,
+      {
+        loanId: borrowResult.loan!.id,
+        copyIds: [availableCopies[1].id],
+        returnedAt: '2026-12-02T08:00:00.000Z',
+        returnCondition: 'good',
+      },
+      FIXED_DATE,
+    );
+    expect(finalReturn.ok).toBe(true);
+    expect(finalReturn.loan?.status).toBe('returned');
+    expect(isCopyAvailable(finalReturn.dataset, availableCopies[1].id)).toBe(true);
+    expect(validateDatasetIntegrity(finalReturn.dataset).valid).toBe(true);
+
+    // Đặt lại dữ liệu về trạng thái mẫu ban đầu
+    saveDemoDataset(finalReturn.dataset, storage, FIXED_DATE);
+    const reset = resetDemoDataset(storage, FIXED_DATE);
+    expect(reset.loans).toHaveLength(45);
+    expect(validateDatasetIntegrity(reset).valid).toBe(true);
+  });
+
+  it('từ chối giao dịch mượn không hợp lệ và giữ nguyên dữ liệu', () => {
+    const initial = createSeedDataset(FIXED_DATE);
+    const suspendedCard = initial.libraryCards.find((card) => card.status === 'suspended');
+    const availableCopy = initial.bookCopies.find((copy) => isCopyAvailable(initial, copy.id));
+
+    const rejected = createBorrowTransaction(
+      initial,
+      {
+        cardId: suspendedCard!.id,
+        copyIds: [availableCopy!.id],
+        borrowedAt: '2026-11-28T08:00:00.000Z',
+        dueAt: '2026-12-12T08:00:00.000Z',
+      },
+      undefined,
+      FIXED_DATE,
+    );
+
+    expect(rejected.ok).toBe(false);
+    expect(rejected.issues.length).toBeGreaterThan(0);
+    expect(rejected.dataset).toBe(initial);
   });
 });
