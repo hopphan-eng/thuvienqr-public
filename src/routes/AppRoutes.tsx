@@ -1,6 +1,9 @@
 import { Route, Routes } from 'react-router-dom';
 import { MainLayout } from '../layouts/MainLayout';
 import { HomePage } from '../pages/HomePage';
+import { EcosystemPage } from '../pages/EcosystemPage';
+import { ProductsPage } from '../pages/ProductsPage';
+import { ProductDetailPage } from '../pages/ProductDetailPage';
 import { FeaturesPage } from '../pages/FeaturesPage';
 import { DemoPage } from '../pages/DemoPage';
 import { GuidePage } from '../pages/GuidePage';
@@ -12,6 +15,9 @@ export function AppRoutes() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/ecosystem" element={<EcosystemPage />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:slug" element={<ProductDetailPage />} />
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/guide" element={<GuidePage />} />
