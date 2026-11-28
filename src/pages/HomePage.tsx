@@ -1,51 +1,34 @@
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  CheckCircle2,
-  Compass,
-  Grid,
+  BarChart3,
+  Gift,
+  GraduationCap,
   HeartHandshake,
   Lightbulb,
+  Play,
   PlayCircle,
-  Sparkles,
-  Wrench,
+  RefreshCw,
+  Rocket,
+  ThumbsUp,
 } from 'lucide-react';
-import { SectionHeader } from '../components/SectionHeader';
 import { ProductCard } from '../components/ProductCard';
-import { CtaBanner } from '../components/CtaBanner';
-import { VideoShowcaseCard } from '../components/VideoShowcaseCard';
 import { BRAND } from '../data/ecosystemContent';
 import { getSortedProducts } from '../data/products';
 import { ECOSYSTEM_INTRO_VIDEO } from '../data/videos';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-const HERO_HIGHLIGHTS = ['Dễ sử dụng', 'Hiệu quả', 'Có sản phẩm miễn phí'];
+const HERO_HIGHLIGHTS = [
+  { icon: Rocket, label: 'Dễ sử dụng' },
+  { icon: BarChart3, label: 'Hiệu quả' },
+  { icon: Gift, label: 'Có sản phẩm miễn phí' },
+];
 
-const PHANHOP_VALUES = [
-  {
-    icon: Wrench,
-    title: 'Thiết thực',
-    description:
-      'Mỗi phần mềm tập trung giải quyết đúng một bài toán cụ thể trong công tác quản lý và dạy học tại trường THCS.',
-  },
-  {
-    icon: CheckCircle2,
-    title: 'Dễ sử dụng',
-    description:
-      'Giao diện tiếng Việt sáng, gọn, trực quan giúp giáo viên, thủ thư và học sinh làm quen nhanh chóng.',
-  },
-  {
-    icon: HeartHandshake,
-    title: 'Hỗ trợ giáo dục',
-    description:
-      'Đồng hành cùng nhà trường trong chuyển đổi số từng bước, ưu tiên sự thân thiện và an toàn dữ liệu.',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Không ngừng đổi mới',
-    description:
-      'Liên tục lắng nghe góp ý từ thực tế giảng dạy để hoàn thiện sản phẩm hiện có và mở rộng công cụ mới.',
-  },
+const WHY_VALUES = [
+  { icon: Lightbulb, label: 'Thiết thực', color: 'text-emerald-600' },
+  { icon: ThumbsUp, label: 'Dễ sử dụng', color: 'text-[#1D63DC]' },
+  { icon: HeartHandshake, label: 'Hỗ trợ giáo dục', color: 'text-[#1D63DC]' },
+  { icon: RefreshCw, label: 'Không ngừng đổi mới', color: 'text-sky-600' },
 ];
 
 export function HomePage() {
@@ -58,76 +41,94 @@ export function HomePage() {
   const allProducts = getSortedProducts();
 
   return (
-    <div>
-      {/* B. Banner chính */}
-      <section className="relative overflow-hidden border-b border-blue-100/90 bg-gradient-to-br from-blue-50/90 via-white to-teal-50/50">
+    <div className="bg-[#F8FAFD]">
+      {/* 1. HERO BANNER (bám sát mẫu thiết kế) */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#EAF4FF] via-[#F6FAFF] to-[#E5F6FD]">
+        {/* Left organic sky-blue wave */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 320 480"
+          fill="none"
+          className="pointer-events-none absolute -left-16 top-0 hidden h-full w-56 opacity-70 lg:block"
+        >
+          <path
+            d="M0 0H120C90 95 190 160 150 265C110 370 185 420 130 480H0V0Z"
+            fill="url(#heroWaveLeft)"
+          />
+          <defs>
+            <linearGradient id="heroWaveLeft" x1="0" y1="0" x2="180" y2="480" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#5EEAD4" stopOpacity="0.3" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        {/* Subtle decorative dot matrix */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 right-0 h-96 w-96 rounded-full bg-teal-200/35 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-blue-200/35 blur-3xl"
+          className="pointer-events-none absolute left-[44%] top-6 hidden h-28 w-24 opacity-30 lg:block"
+          style={{
+            backgroundImage: 'radial-gradient(#3B82F6 2px, transparent 2px)',
+            backgroundSize: '14px 14px',
+          }}
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left content */}
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-teal-700 shadow-xs">
-                <Sparkles className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
-                Education Technology • {BRAND.fullName}
-              </span>
-
-              <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-                <span className="bg-gradient-to-r from-blue-700 to-teal-600 bg-clip-text text-transparent">
-                  {BRAND.fullName}
-                </span>{' '}
-                – Công nghệ đồng hành cùng giáo dục.
+              <h1 className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.9rem] lg:leading-[1.14]">
+                <span className="text-[#0F294A]">{BRAND.fullName}</span>{' '}
+                <span className="text-[#2563EB]">–</span>
+                <span className="block text-[#1D5CD6]">Công nghệ đồng hành</span>
+                <span className="block text-[#1D5CD6]">
+                  cùng <span className="text-[#22A7E5]">giáo dục.</span>
+                </span>
               </h1>
 
-              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-700 sm:text-lg">
                 Giải pháp phần mềm hiện đại, thiết thực dành cho giáo viên, học sinh và nhà trường.
               </p>
 
-              {/* 3 điểm nổi bật */}
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                {HERO_HIGHLIGHTS.map((item) => (
+              {/* 3 inline icon highlights */}
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+                {HERO_HIGHLIGHTS.map(({ icon: Icon, label }) => (
                   <span
-                    key={item}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs sm:text-sm"
+                    key={label}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-slate-800"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-600" aria-hidden="true" />
-                    {item}
+                    <Icon className="h-4 w-4 text-[#1D63DC]" aria-hidden="true" />
+                    {label}
                   </span>
                 ))}
               </div>
 
-              {/* Hai nút CTA chính */}
-              <div className="mt-8 flex flex-wrap gap-3">
+              {/* 2 pill CTA buttons */}
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#products-showcase"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-teal-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:from-blue-700 hover:to-teal-700"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1D63DC] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-colors hover:bg-[#1552BD]"
                 >
-                  <Grid className="h-4 w-4" aria-hidden="true" />
                   Khám phá ngay
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#video-showcase"
-                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-6 py-3.5 text-sm font-semibold text-blue-700 shadow-xs transition-colors hover:bg-blue-50"
+                  className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-[#1D63DC] shadow-xs transition-colors hover:border-[#1D63DC] hover:bg-blue-50"
                 >
-                  <PlayCircle className="h-4 w-4 text-teal-600" aria-hidden="true" />
+                  <PlayCircle className="h-4 w-4 text-[#1D63DC]" aria-hidden="true" />
                   Xem video giới thiệu
                 </a>
               </div>
             </div>
 
+            {/* Right classroom visual */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-3xl border border-blue-100/90 bg-white p-3 shadow-xl shadow-blue-900/8">
+              <div className="relative overflow-hidden rounded-3xl border-4 border-white bg-white shadow-xl shadow-blue-900/10 lg:rounded-l-[42px]">
                 <img
-                  src="/images/ecosystem-hero.jpg"
-                  alt="Minh họa PhanHop Edu kết nối các phần mềm giáo dục hiện đại cho nhà trường"
-                  className="aspect-16/10 w-full rounded-2xl object-cover"
+                  src="/images/hero-vietnamese-classroom.jpg"
+                  alt="Giáo viên và học sinh Việt Nam cùng học tập trên máy tính trong thư viện hiện đại"
+                  className="aspect-16/10 w-full object-cover"
                 />
               </div>
             </div>
@@ -135,120 +136,139 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* C. Khu vực 5 sản phẩm trực quan (ảnh giao diện thật) */}
+      {/* 2. KHU VỰC 5 SẢN PHẨM TIÊU BIỂU (5 cột trên desktop) */}
       <section
         id="products-showcase"
-        className="scroll-mt-20 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        className="scroll-mt-20 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
       >
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <SectionHeader
-            align="left"
-            badge="Hệ sinh thái sản phẩm"
-            title="5 phần mềm giáo dục của PhanHop Edu"
-            description="Mỗi sản phẩm giải quyết một nhu cầu cụ thể trong nhà trường, hiển thị ảnh chụp giao diện thực tế và trạng thái hoạt động minh bạch."
+        <div className="flex items-center justify-center gap-4">
+          <span
+            aria-hidden="true"
+            className="hidden h-px w-16 bg-gradient-to-r from-transparent to-blue-300 sm:block"
           />
-          <Link
-            to="/products"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 shadow-xs transition-colors hover:bg-blue-50"
-          >
-            Lọc theo lĩnh vực
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <h2 className="text-center font-heading text-xl font-extrabold text-[#0F294A] sm:text-2xl">
+            5 Sản phẩm tiêu biểu của {BRAND.fullName}
+          </h2>
+          <span
+            aria-hidden="true"
+            className="hidden h-px w-16 bg-gradient-to-l from-transparent to-blue-300 sm:block"
+          />
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {allProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} variant="compact" />
           ))}
         </div>
       </section>
 
-      {/* D. Khu vực video giới thiệu */}
+      {/* 3. HÀNG GIỮA: VIDEO GIỚI THIỆU (TRÁI) + VÌ SAO CHỌN PHANHOP EDU & 4 GIÁ TRỊ (PHẢI) */}
       <section
         id="video-showcase"
-        className="scroll-mt-20 border-y border-blue-100 bg-white py-16 sm:py-20"
+        className="scroll-mt-20 mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            badge="Video giới thiệu"
-            title="Tìm hiểu trực quan về PhanHop Edu"
-            description="Khung video tỷ lệ 16:9 giới thiệu tổng quan hệ sinh thái và cách áp dụng từng phần mềm trong hoạt động dạy học, quản lý."
-          />
-          <div className="mt-10">
-            <VideoShowcaseCard video={ECOSYSTEM_INTRO_VIDEO} />
-          </div>
-        </div>
-      </section>
-
-      {/* E. Khu vực giới thiệu PhanHop Edu */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-blue-100 bg-white p-3 shadow-lg shadow-blue-900/5">
+        <div className="grid items-stretch gap-6 lg:grid-cols-12">
+          {/* Left: Compact Video Showcase Card matching mockup */}
+          <div className="flex flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:gap-5 lg:col-span-5">
+            <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-[#2B7DE9] via-[#1CA5C8] to-[#20B99A] sm:w-52">
               <img
-                src="/images/books-management.jpg"
-                alt="Minh họa công nghệ giáo dục thân thiện và hiện đại của PhanHop Edu"
+                src={ECOSYSTEM_INTRO_VIDEO.posterImage}
+                alt={ECOSYSTEM_INTRO_VIDEO.posterAlt}
                 loading="lazy"
-                className="aspect-16/10 w-full rounded-2xl object-cover"
+                className="h-full w-full object-cover opacity-55 mix-blend-luminosity"
               />
+              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-blue-950/50 via-transparent to-transparent">
+                <span
+                  aria-hidden="true"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[#1D63DC] shadow-md ring-4 ring-white/30"
+                >
+                  <Play className="ml-0.5 h-5 w-5 fill-current" />
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-1 flex-col justify-center sm:mt-0">
+              <p className="font-heading text-sm font-bold text-[#0F294A]">Video giới thiệu</p>
+              <h2 className="font-heading text-xl font-extrabold text-[#1D63DC]">
+                {BRAND.fullName}
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Video giới thiệu đang được chuẩn bị.
+              </p>
+              <div className="mt-3.5">
+                <Link
+                  to="/demo"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1D63DC] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1552BD]"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  Xem thêm
+                </Link>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <SectionHeader
-              align="left"
-              badge="Về PhanHop Edu"
-              title="Đồng hành thiết thực cùng giáo viên, học sinh và nhà trường"
-              description="PhanHop Edu phát triển các phần mềm giáo dục độc lập, gọn nhẹ và sát thực tế giảng dạy tại trường THCS – giúp thầy cô tiết kiệm thời gian và tạo hứng thú học tập cho học sinh."
-            />
-
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {PHANHOP_VALUES.map((value) => {
-                const Icon = value.icon;
-                return (
-                  <div
-                    key={value.title}
-                    className="rounded-2xl border border-blue-100/90 bg-white p-5 shadow-xs transition-colors hover:border-teal-200"
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 text-white">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <h3 className="font-heading text-sm font-bold text-slate-900">
-                        {value.title}
-                      </h3>
-                    </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                      {value.description}
-                    </p>
-                  </div>
-                );
-              })}
+          {/* Right: Vì sao chọn PhanHop Edu + 4 Icon Tiles */}
+          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm md:flex-row md:items-center lg:col-span-7">
+            <div className="md:w-5/12">
+              <h2 className="font-heading text-xl font-extrabold text-[#0F294A]">
+                Vì sao chọn {BRAND.fullName}?
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                Chúng tôi mang đến giải pháp công nghệ giáo dục thiết thực, dễ sử dụng và luôn
+                đồng hành cùng cộng đồng giáo dục Việt Nam.
+              </p>
+              <div className="mt-4">
+                <Link
+                  to="/ecosystem"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1D63DC] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1552BD]"
+                >
+                  Tìm hiểu thêm
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <div className="mt-7">
-              <Link
-                to="/ecosystem"
-                className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-blue-700 shadow-xs transition-colors hover:bg-blue-50"
-              >
-                <Compass className="h-4 w-4 text-teal-600" aria-hidden="true" />
-                Tìm hiểu thêm về PhanHop Edu
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 md:w-7/12">
+              {WHY_VALUES.map(({ icon: Icon, label, color }) => (
+                <div
+                  key={label}
+                  className="flex flex-col items-center justify-center rounded-xl border border-blue-100/80 bg-[#F4F9FF] px-2.5 py-4 text-center transition-colors hover:border-teal-200 hover:bg-blue-50/70"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-xs">
+                    <Icon className={`h-5 w-5 ${color}`} aria-hidden="true" />
+                  </span>
+                  <span className="mt-2.5 text-xs font-semibold leading-tight text-[#0F294A]">
+                    {label}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Banner */}
-      <CtaBanner
-        title="Sẵn sàng trải nghiệm các sản phẩm của PhanHop Edu?"
-        description="Mở Phòng trải nghiệm Thư viện QR THCS trên dữ liệu mô phỏng hoặc liên hệ trực tiếp để trao đổi về nhu cầu áp dụng tại nhà trường."
-        primaryLabel="Trải nghiệm ngay"
-        primaryTo="/demo"
-        secondaryLabel="Liên hệ trao đổi"
-        secondaryTo="/contact"
-      />
+      {/* 4. THANH CTA GRADIENT XANH NGỌC – XANH DƯƠNG */}
+      <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#27B89A] via-[#21A5C5] to-[#2377E2] px-6 py-4 text-white shadow-md shadow-blue-900/10 sm:px-8">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <div className="flex items-center gap-3 text-center sm:text-left">
+              <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-xs sm:flex">
+                <GraduationCap className="h-5 w-5 text-white" aria-hidden="true" />
+              </span>
+              <p className="font-heading text-base font-bold tracking-tight sm:text-lg">
+                {BRAND.fullName} – Cùng bạn kiến tạo tương lai giáo dục số!
+              </p>
+            </div>
+            <Link
+              to="/demo"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#1D63DC] shadow-sm transition-colors hover:bg-blue-50 sm:text-sm"
+            >
+              Trải nghiệm ngay
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
