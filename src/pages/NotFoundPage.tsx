@@ -5,7 +5,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 export function NotFoundPage() {
   usePageMeta({
     title: 'Không tìm thấy trang (404)',
-    description: 'Đường dẫn yêu cầu không tồn tại trong cổng thông tin Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+    description: 'Đường dẫn yêu cầu không tồn tại trong cổng thông tin PhanHop Edu.',
   });
 
   return (

@@ -5,11 +5,11 @@ interface PageMetaOptions {
   description?: string;
 }
 
-const SITE_SUFFIX = 'Hệ sinh thái phần mềm giáo dục – Phan Hợp';
+const SITE_SUFFIX = 'PhanHop Edu';
 
 export function usePageMeta({ title, description }: PageMetaOptions) {
   useEffect(() => {
-    document.title = title.includes('Phan Hợp') ? title : `${title} | ${SITE_SUFFIX}`;
+    document.title = title.includes(SITE_SUFFIX) ? title : `${title} | ${SITE_SUFFIX}`;
 
     if (description) {
       let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');

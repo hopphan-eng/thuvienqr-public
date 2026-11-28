@@ -10,10 +10,13 @@ import {
 } from 'lucide-react';
 
 export const BRAND = {
-  shortName: 'Phan Hợp',
-  fullName: 'Hệ sinh thái phần mềm giáo dục – Phan Hợp',
+  monogram: 'PH',
+  shortName: 'PhanHop Edu',
+  fullName: 'PhanHop Edu',
+  sector: 'Education Technology',
   tagline: 'Công nghệ đồng hành cùng giáo dục.',
-  subtitle: 'Cổng thông tin tập trung giới thiệu và kết nối các phần mềm giáo dục độc lập',
+  website: 'https://phanhopedu.vercel.app/',
+  subtitle: 'Hệ sinh thái phần mềm giáo dục',
 };
 
 export interface EcosystemPillar {

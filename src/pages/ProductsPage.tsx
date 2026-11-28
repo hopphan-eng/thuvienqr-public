@@ -23,7 +23,7 @@ export function ProductsPage() {
   usePageMeta({
     title: 'Danh mục sản phẩm',
     description:
-      'Khám phá các sản phẩm phần mềm giáo dục độc lập thuộc Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+      'Khám phá các sản phẩm phần mềm giáo dục độc lập thuộc PhanHop Edu.',
   });
 
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | 'all'>('all');
@@ -45,7 +45,7 @@ export function ProductsPage() {
       <PageHero
         icon={Grid}
         badge="Danh mục sản phẩm"
-        title="Các phần mềm thuộc Hệ sinh thái giáo dục – Phan Hợp"
+        title="Các phần mềm giáo dục thuộc PhanHop Edu"
         description="Danh mục tập trung các sản phẩm phần mềm giáo dục độc lập. Bạn có thể lọc theo lĩnh vực hoặc trạng thái phát triển để xem giới thiệu chi tiết và truy cập ứng dụng tương ứng."
       />
 
@@ -142,7 +142,7 @@ export function ProductsPage() {
 
       <CtaBanner
         title="Cần tìm hiểu sâu hơn về một sản phẩm cụ thể?"
-        description="Xem hướng dẫn sử dụng hoặc gửi yêu cầu trao đổi qua trang Liên hệ của Hệ sinh thái Phan Hợp."
+        description="Xem hướng dẫn sử dụng hoặc gửi yêu cầu trao đổi qua trang Liên hệ của PhanHop Edu."
         primaryLabel="Xem hướng dẫn"
         primaryTo="/guide"
         secondaryLabel="Liên hệ trao đổi"

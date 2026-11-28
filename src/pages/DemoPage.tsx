@@ -9,8 +9,10 @@ import {
 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { SectionHeader } from '../components/SectionHeader';
+import { VideoShowcaseCard } from '../components/VideoShowcaseCard';
 import { DEMO_PREVIEW_ITEMS } from '../data/siteContent';
 import { CATEGORY_LABELS, getSortedProducts } from '../data/products';
+import { DEMO_GUIDE_VIDEO } from '../data/videos';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 export function DemoPage() {
@@ -28,8 +30,8 @@ export function DemoPage() {
     <div>
       <PageHero
         icon={PlayCircle}
-        badge="Trải nghiệm hệ sinh thái"
-        title="Trải nghiệm sản phẩm trong Hệ sinh thái Phan Hợp"
+        badge="Trải nghiệm PhanHop Edu"
+        title="Trải nghiệm sản phẩm thuộc PhanHop Edu"
         description="Khám phá trực tiếp các ứng dụng đã sẵn sàng truy cập hoặc tìm hiểu thông tin về phòng trải nghiệm nghiệp vụ thủ thư mô phỏng độc lập của sản phẩm Thư viện QR THCS."
       />
 
@@ -166,6 +168,11 @@ export function DemoPage() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Khu vực video hướng dẫn sử dụng */}
+          <div className="mt-12">
+            <VideoShowcaseCard video={DEMO_GUIDE_VIDEO} />
           </div>
         </div>
       </section>

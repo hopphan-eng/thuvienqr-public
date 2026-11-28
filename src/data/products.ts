@@ -53,7 +53,7 @@ export const STATUS_STYLES: Record<
 };
 
 /**
- * Danh mục sản phẩm tập trung của Hệ sinh thái phần mềm giáo dục – Phan Hợp.
+ * Danh mục sản phẩm tập trung của PhanHop Edu.
  * Toàn bộ thông tin, tính năng và ảnh chụp giao diện thật đều dựa trên khảo sát trực tiếp ứng dụng.
  */
 export const PRODUCTS: Product[] = [
@@ -142,7 +142,7 @@ export const PRODUCTS: Product[] = [
     primaryCtaLabel: 'Truy cập nền tảng',
     detailCtaLabel: 'Giới thiệu chi tiết',
     detailUrl: '/products/nen-tang-hoc-tap-so-thcs',
-    displayOrder: 2,
+    displayOrder: 3,
     featured: true,
     targetUsers: ['Học sinh THCS (đặc biệt lớp 8, lớp 9)', 'Học sinh luyện thi HSG Tin học', 'Giáo viên Tin học & Toán'],
     verifiedFeatures: [
@@ -188,7 +188,7 @@ export const PRODUCTS: Product[] = [
     primaryCtaLabel: 'Truy cập EduTHCS',
     detailCtaLabel: 'Giới thiệu chi tiết',
     detailUrl: '/products/eduthcs',
-    displayOrder: 3,
+    displayOrder: 4,
     featured: true,
     targetUsers: ['Giáo viên THCS', 'Học sinh THCS', 'Ban Giám Hiệu nhà trường'],
     verifiedFeatures: [
@@ -233,7 +233,7 @@ export const PRODUCTS: Product[] = [
     primaryCtaLabel: 'Khám phá trò chơi giáo dục',
     detailCtaLabel: 'Giới thiệu chi tiết',
     detailUrl: '/products/day-hoc-tro-choi-giao-duc',
-    displayOrder: 4,
+    displayOrder: 2,
     featured: true,
     targetUsers: ['Giáo viên các môn học', 'Học sinh THCS', 'Cán bộ Đoàn – Đội tổ chức hoạt động ngoại khóa'],
     verifiedFeatures: [
@@ -262,7 +262,7 @@ export const PRODUCTS: Product[] = [
     shortDescription:
       'Bản giao diện định hướng lộ trình học Scratch và thuật toán bồi dưỡng HSG Tin học THCS. Hiện đang phát triển, phần chạy khối lệnh thực hành chưa hoàn thiện.',
     description:
-      'Scratch HSG là dự án đang phát triển trong Hệ sinh thái Phan Hợp, định hướng xây dựng không gian học tập lập trình Scratch và tư duy thuật toán cho học sinh yêu thích Tin học và đội tuyển học sinh giỏi THCS.',
+      'Scratch HSG là dự án đang phát triển trong PhanHop Edu, định hướng xây dựng không gian học tập lập trình Scratch và tư duy thuật toán cho học sinh yêu thích Tin học và đội tuyển học sinh giỏi THCS.',
     problemSolved:
       'Định hướng hệ thống hóa các chuyên đề thuật toán trọng tâm (Ơ-clit, Sàng Eratosthenes, Fibonacci, Tìm kiếm nhị phân, Sắp xếp nổi bọt...) theo lộ trình từ cơ bản đến nâng cao cho học sinh ôn thi HSG Tin học.',
     category: 'programming',

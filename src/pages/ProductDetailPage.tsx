@@ -28,8 +28,10 @@ import {
   WORKFLOW_STEPS,
 } from '../data/siteContent';
 import { SectionHeader } from '../components/SectionHeader';
+import { VideoShowcaseCard } from '../components/VideoShowcaseCard';
 import { NotFoundPage } from './NotFoundPage';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { getProductVideo } from '../data/videos';
 import type { ProductScreenshot } from '../types/product';
 
 export function ProductDetailPage() {
@@ -51,6 +53,7 @@ export function ProductDetailPage() {
   const canLaunchExternal = Boolean(product.websiteUrl && product.allowExternalAccess);
   const otherProducts = getSortedProducts().filter((item) => item.id !== product.id);
   const isLibraryProduct = product.id === 'thuvien-qr-thcs';
+  const productVideo = getProductVideo(product.id);
 
   return (
     <div>
@@ -233,6 +236,9 @@ export function ProductDetailPage() {
               </div>
             )}
 
+            {/* Video giới thiệu sản phẩm */}
+            {productVideo && <VideoShowcaseCard video={productVideo} compact />}
+
             {/* 5. Hướng dẫn trải nghiệm và cách sử dụng */}
             <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
               <div className="flex items-center gap-2.5">
@@ -340,8 +346,8 @@ export function ProductDetailPage() {
             <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-6">
               <h2 className="text-sm font-bold text-slate-900">Kiến trúc độc lập</h2>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                Sản phẩm vận hành độc lập trong Hệ sinh thái phần mềm giáo dục – Phan Hợp, có ứng
-                dụng và dữ liệu tách biệt với website cổng thông tin trung tâm.
+                Sản phẩm vận hành độc lập trong PhanHop Edu, có ứng dụng và dữ liệu tách biệt với
+                website cổng thông tin trung tâm.
               </p>
             </div>
           </aside>
@@ -446,7 +452,7 @@ export function ProductDetailPage() {
         <div className="mt-16 border-t border-slate-200 pt-12">
           <div className="flex items-center justify-between gap-4">
             <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
-              Sản phẩm khác trong Hệ sinh thái Phan Hợp
+              Sản phẩm khác thuộc PhanHop Edu
             </h2>
             <Link
               to="/products"

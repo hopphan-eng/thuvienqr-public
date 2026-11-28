@@ -36,7 +36,7 @@ export function ContactPage() {
   usePageMeta({
     title: 'Liên hệ',
     description:
-      'Kênh liên hệ chính thức qua Email, Điện thoại và Zalo của Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+      'Kênh liên hệ chính thức qua Email, Điện thoại và Zalo của PhanHop Edu.',
   });
 
   const [formData, setFormData] = useState<ContactFormState>(INITIAL_FORM_STATE);
@@ -67,7 +67,7 @@ export function ContactPage() {
       <PageHero
         icon={Mail}
         badge="Liên hệ & Trao đổi"
-        title="Liên hệ Hệ sinh thái phần mềm giáo dục – Phan Hợp"
+        title="Liên hệ PhanHop Edu"
         description="Nhà trường, giáo viên và đơn vị quan tâm có thể liên hệ trực tiếp qua Email chính, Email hỗ trợ, Điện thoại hoặc Zalo để trao đổi về từng sản phẩm trong hệ sinh thái."
       />
 

@@ -10,7 +10,7 @@ export function GuidePage() {
   usePageMeta({
     title: 'Hướng dẫn sử dụng',
     description:
-      'Hướng dẫn tiếp cận Hệ sinh thái phần mềm giáo dục – Phan Hợp và quy trình sử dụng Thư viện QR THCS theo từng nhóm người dùng.',
+      'Hướng dẫn tiếp cận PhanHop Edu và quy trình sử dụng Thư viện QR THCS theo từng nhóm người dùng.',
   });
 
   const [selectedRoleId, setSelectedRoleId] = useState<GuideRoleGroup['id']>('librarian');
@@ -24,8 +24,8 @@ export function GuidePage() {
       <PageHero
         icon={BookOpen}
         badge="Hướng dẫn sử dụng"
-        title="Hướng dẫn tiếp cận Hệ sinh thái Phan Hợp & Sản phẩm"
-        description="Hướng dẫn cách tìm kiếm, truy cập các phần mềm trong Hệ sinh thái phần mềm giáo dục – Phan Hợp và tài liệu hướng dẫn chi tiết theo từng nhóm người dùng cho sản phẩm Thư viện QR THCS."
+        title="Hướng dẫn tiếp cận PhanHop Edu & Sản phẩm"
+        description="Hướng dẫn cách tìm kiếm, truy cập các phần mềm thuộc PhanHop Edu và tài liệu hướng dẫn chi tiết theo từng nhóm người dùng cho sản phẩm Thư viện QR THCS."
       />
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
@@ -34,7 +34,7 @@ export function GuidePage() {
           <div className="flex items-center gap-2.5 text-blue-700">
             <Compass className="h-5 w-5" aria-hidden="true" />
             <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
-              Cách sử dụng cổng thông tin Hệ sinh thái Phan Hợp
+              Cách sử dụng cổng thông tin PhanHop Edu
             </h2>
           </div>
 
@@ -197,8 +197,8 @@ export function GuidePage() {
       </section>
 
       <CtaBanner
-        title="Cần trao đổi thêm về các sản phẩm trong hệ sinh thái?"
-        description="Xem danh mục sản phẩm hoặc gửi câu hỏi qua trang Liên hệ của Hệ sinh thái Phan Hợp."
+        title="Cần trao đổi thêm về các sản phẩm thuộc PhanHop Edu?"
+        description="Xem danh mục sản phẩm hoặc gửi câu hỏi qua trang Liên hệ của PhanHop Edu."
         primaryLabel="Xem danh mục sản phẩm"
         primaryTo="/products"
         secondaryLabel="Liên hệ trao đổi"

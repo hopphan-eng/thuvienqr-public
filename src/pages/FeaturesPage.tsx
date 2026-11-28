@@ -9,7 +9,7 @@ export function FeaturesPage() {
   usePageMeta({
     title: 'Tính năng Thư viện QR THCS',
     description:
-      'Chi tiết 7 nhóm tính năng cốt lõi của sản phẩm Thư viện QR THCS thuộc Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+      'Chi tiết 7 nhóm tính năng cốt lõi của sản phẩm Thư viện QR THCS thuộc PhanHop Edu.',
   });
 
   return (
@@ -18,7 +18,7 @@ export function FeaturesPage() {
         icon={Layers}
         badge="Chi tiết tính năng • Sản phẩm Thư viện QR THCS"
         title="Các nhóm tính năng cốt lõi của Thư viện QR THCS"
-        description="Tổng hợp 7 nhóm tính năng của sản phẩm Thư viện QR THCS thuộc Hệ sinh thái phần mềm giáo dục – Phan Hợp, từ quản lý bản sao sách, thẻ bạn đọc, quét mã QR đến báo cáo và AI Thủ thư."
+        description="Tổng hợp 7 nhóm tính năng của sản phẩm Thư viện QR THCS thuộc PhanHop Edu, từ quản lý bản sao sách, thẻ bạn đọc, quét mã QR đến báo cáo và AI Thủ thư."
       >
         <div className="mb-4">
           <Link

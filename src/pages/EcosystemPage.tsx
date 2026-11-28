@@ -17,9 +17,9 @@ import { usePageMeta } from '../hooks/usePageMeta';
 
 export function EcosystemPage() {
   usePageMeta({
-    title: 'Giới thiệu hệ sinh thái',
+    title: 'Giới thiệu PhanHop Edu',
     description:
-      'Tìm hiểu định hướng phát triển, kiến trúc sản phẩm độc lập và các giá trị giáo dục của Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+      'Tìm hiểu định hướng phát triển, kiến trúc sản phẩm độc lập và các giá trị giáo dục của PhanHop Edu.',
   });
 
   const products = getSortedProducts();
@@ -28,9 +28,9 @@ export function EcosystemPage() {
     <div>
       <PageHero
         icon={Compass}
-        badge="Giới thiệu hệ sinh thái"
-        title={BRAND.fullName}
-        description="Phan Hợp là thương hiệu chung của hệ sinh thái các phần mềm giáo dục độc lập. Website này đóng vai trò cổng thông tin trung tâm giúp nhà trường, giáo viên và học sinh tiếp cận tập trung toàn bộ sản phẩm."
+        badge="Giới thiệu thương hiệu & hệ sinh thái"
+        title={`${BRAND.fullName} – ${BRAND.subtitle}`}
+        description="PhanHop Edu là thương hiệu chung của hệ sinh thái các phần mềm giáo dục độc lập trong lĩnh vực Education Technology. Website này đóng vai trò cổng thông tin trung tâm giúp nhà trường, giáo viên và học sinh tiếp cận tập trung toàn bộ sản phẩm."
       >
         <div className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-xs">
           Thông điệp thương hiệu: {BRAND.tagline}
@@ -49,9 +49,9 @@ export function EcosystemPage() {
               Một cổng thông tin chung cho nhiều phần mềm giáo dục chuyên biệt
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Thay vì gộp mọi nghiệp vụ vào một ứng dụng cồng kềnh, mỗi sản phẩm trong hệ sinh
-              thái Phan Hợp được xây dựng như một phần mềm độc lập, có thể sử dụng công nghệ, cơ
-              sở dữ liệu, tên miền và kho mã nguồn riêng.
+              Thay vì gộp mọi nghiệp vụ vào một ứng dụng cồng kềnh, mỗi sản phẩm trong PhanHop Edu
+              được xây dựng như một phần mềm độc lập, có thể sử dụng công nghệ, cơ sở dữ liệu, tên
+              miền và kho mã nguồn riêng.
             </p>
             <ul className="mt-5 space-y-2.5">
               {[
@@ -74,7 +74,7 @@ export function EcosystemPage() {
             <div className="overflow-hidden rounded-2xl border border-blue-100 bg-blue-50/40 p-2.5">
               <img
                 src="/images/ecosystem-hero.jpg"
-                alt="Minh họa cấu trúc kết nối của Hệ sinh thái phần mềm giáo dục Phan Hợp"
+                alt="Minh họa cấu trúc kết nối của PhanHop Edu"
                 className="aspect-16/10 w-full rounded-xl object-cover"
               />
             </div>
@@ -87,7 +87,7 @@ export function EcosystemPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Nguyên tắc xây dựng"
-            title="4 trụ cột định hướng của hệ sinh thái Phan Hợp"
+            title="4 trụ cột định hướng của PhanHop Edu"
             description="Đặt sự rõ ràng, thực tế và khả năng mở rộng bền vững làm trọng tâm trong từng sản phẩm."
           />
 
@@ -119,7 +119,7 @@ export function EcosystemPage() {
           <SectionHeader
             align="left"
             badge="Bản đồ sản phẩm hiện tại"
-            title="Các sản phẩm thuộc hệ sinh thái Phan Hợp"
+            title="Các sản phẩm thuộc PhanHop Edu"
             description="Bao gồm các sản phẩm đã có website/ứng dụng và sản phẩm đang tiếp tục phát triển."
           />
           <Link

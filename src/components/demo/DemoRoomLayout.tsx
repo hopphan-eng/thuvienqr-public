@@ -100,7 +100,7 @@ export function DemoRoomLayout({
                   <span className="hidden sm:inline">Phòng trải nghiệm Thư viện QR THCS</span>
                 </span>
                 <span className="hidden text-xs font-medium text-blue-600 sm:block">
-                  Hệ sinh thái phần mềm giáo dục – Phan Hợp
+                  PhanHop Edu • Công nghệ đồng hành cùng giáo dục
                 </span>
               </div>
             </div>

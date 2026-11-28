@@ -25,7 +25,7 @@ export function LibraryDemoRoomPage() {
   usePageMeta({
     title: 'Phòng trải nghiệm Thư viện QR THCS',
     description:
-      'Phòng trải nghiệm nghiệp vụ thủ thư Thư viện QR THCS trên dữ liệu mô phỏng độc lập thuộc Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+      'Phòng trải nghiệm nghiệp vụ thủ thư Thư viện QR THCS trên dữ liệu mô phỏng độc lập thuộc PhanHop Edu.',
   });
 
   const [dataset, setDataset] = useState<DemoDataset>(() => loadDemoDataset());

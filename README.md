@@ -1,8 +1,8 @@
-# Hệ sinh thái phần mềm giáo dục – Phan Hợp (`thuvienqr-public`)
+# PhanHop Edu (`thuvienqr-public`)
 
 > **Công nghệ đồng hành cùng giáo dục.**
 
-Website cổng thông tin trung tâm giới thiệu, trưng bày danh mục và kết nối các sản phẩm phần mềm giáo dục độc lập thuộc **Hệ sinh thái phần mềm giáo dục – Phan Hợp**.
+Website cổng thông tin trung tâm giới thiệu, trưng bày danh mục và kết nối các sản phẩm phần mềm giáo dục độc lập thuộc **PhanHop Edu** (`https://phanhopedu.vercel.app/`).
 
 ## Công nghệ sử dụng
 
