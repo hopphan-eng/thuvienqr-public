@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Studio Cục Bộ – Hệ sinh thái phần mềm giáo dục Phan Hợp</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">VS</div>
+          <div>
+            <h1>Video Studio Cục Bộ – Phan Hợp</h1>
+            <p>Công cụ tạo video giới thiệu 5 sản phẩm giáo dục (127.0.0.1 • Không tải dữ liệu ra ngoài)</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="autosave-status" class="pill pill-neutral">Chưa mở dự án</span>
+          <button type="button" id="btn-toggle-guide" class="btn btn-outline">Hướng dẫn nhanh</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Environment Status Bar -->
+      <section id="health-bar" class="health-bar card">
+        <div class="health-items" id="health-items">Đang kiểm tra môi trường cục bộ...</div>
+        <div id="demo-room-hint" class="demo-hint hidden"></div>
+      </section>
+
+      <!-- Built-in Quick Guide -->
+      <section id="guide-panel" class="card guide-panel hidden">
+        <div class="section-head">
+          <h2>Hướng dẫn sử dụng từng bước cho người mới</h2>
+          <button type="button" id="btn-close-guide" class="btn btn-sm btn-outline">Đóng</button>
+        </div>
+        <ol class="guide-steps">
+          <li><strong>Bước 1 – Tạo hoặc mở dự án:</strong> Chọn mẫu <em>Giới thiệu Thư viện QR THCS (10 cảnh)</em> ở cột bên trái rồi bấm <strong>Tạo dự án</strong>.</li>
+          <li><strong>Bước 2 – Mở Phòng trải nghiệm để quay:</strong> Nếu muốn quay thao tác thật, hãy mở thêm 1 cửa sổ terminal chạy <code>npm run dev</code> để truy cập <code>http://localhost:5173/demo/thuvien-qr</code> (dữ liệu mô phỏng, không lộ dữ liệu thật).</li>
+          <li><strong>Bước 3 – Quay từng cảnh hoặc tải clip sẵn:</strong> Chọn từng cảnh (Cảnh 3–9), bấm <strong>Bắt đầu ghi cảnh</strong> và chọn đúng tab trình duyệt đang mở Phòng trải nghiệm. Cảnh 1 (Mở đầu) và Cảnh 10 (Kết thúc) có thể để công cụ tự tạo khung thương hiệu 1080p.</li>
+          <li><strong>Bước 4 – Tạo giọng đọc tiếng Việt:</strong> Sửa lời thuyết minh, chọn giọng Nữ/Nam, tốc độ và bấm <strong>Tạo giọng đọc AI</strong>. Nếu mất mạng hoặc TTS lỗi, dùng ngay <strong>Thu âm micro</strong> hoặc <strong>Tải file MP3/WAV</strong>.</li>
+          <li><strong>Bước 5 – Tạo &amp; chỉnh sửa phụ đề:</strong> Chuyển sang tab <strong>Phụ đề tiếng Việt</strong>, bấm <strong>Tạo phụ đề nháp</strong>, kiểm tra chính tả/mốc thời gian rồi bấm <strong>Lưu phụ đề</strong>.</li>
+          <li><strong>Bước 6 – Xuất MP4 Full HD:</strong> Vào tab <strong>Xem trước &amp; Xuất MP4</strong>, tải nhạc nền hợp pháp (nếu muốn), chỉnh âm lượng nhạc nền nhỏ hơn giọng đọc và bấm <strong>Xuất video MP4 1080p</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- Global Toast / Alert -->
+      <div id="alert-box" class="alert hidden" role="status" aria-live="polite"></div>
+
+      <div class="workspace-grid">
+        <!-- Left Sidebar: Projects & Scenes -->
+        <aside class="sidebar">
+          <section class="card">
+            <h2>1. Quản lý dự án</h2>
+            <label class="field-label" for="template-select">Chọn mẫu kịch bản</label>
+            <select id="template-select" class="input"></select>
+            <label class="field-label" for="new-project-name">Tên dự án mới</label>
+            <input id="new-project-name" class="input" type="text" placeholder="Ví dụ: Giới thiệu Thư viện QR THCS" />
+            <button type="button" id="btn-create-project" class="btn btn-primary btn-block">
+              + Tạo dự án từ mẫu
+            </button>
+
+            <div class="divider"></div>
+            <label class="field-label">Dự án đã lưu cục bộ</label>
+            <div id="project-list" class="project-list"></div>
+          </section>
+
+          <section id="scenes-card" class="card hidden">
+            <div class="section-head">
+              <h2>2. Danh sách cảnh</h2>
+              <button type="button" id="btn-add-scene" class="btn btn-sm btn-outline">+ Cảnh</button>
+            </div>
+            <div id="scene-list" class="scene-list"></div>
+          </section>
+        </aside>
+
+        <!-- Main Studio Editor -->
+        <main class="main-panel">
+          <div id="empty-state" class="card empty-state">
+            <h2>Chào mừng đến với Video Studio Cục Bộ – Phan Hợp</h2>
+            <p>
+              Chọn một dự án đã lưu ở cột bên trái hoặc tạo mới dự án mẫu
+              <strong>Giới thiệu Thư viện QR THCS (10 cảnh)</strong> để bắt đầu.
+            </p>
+          </div>
+
+          <div id="project-workspace" class="hidden">
+            <!-- Project Header & Tabs -->
+            <section class="card project-header">
+              <div class="project-title-row">
+                <div class="project-name-wrap">
+                  <label class="field-label" for="project-name-input">Tên dự án hiện tại</label>
+                  <input id="project-name-input" class="input input-title" type="text" />
+                </div>
+                <div class="project-header-actions">
+                  <button type="button" id="btn-save-now" class="btn btn-outline">Lưu ngay</button>
+                  <button type="button" id="btn-delete-project" class="btn btn-danger-outline">Xóa dự án</button>
+                </div>
+              </div>
+
+              <div class="studio-tabs" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="scene">Biên tập cảnh, Quay &amp; Giọng đọc</button>
+                <button type="button" class="tab-btn" data-tab="subtitles">Phụ đề tiếng Việt (SRT / ASS)</button>
+                <button type="button" class="tab-btn" data-tab="export">Xem trước &amp; Xuất MP4 1080p</button>
+              </div>
+            </section>
+
+            <!-- TAB 1: Scene Editor + Screen Recorder + TTS/Audio -->
+            <section id="tab-scene" class="tab-panel">
+              <div class="card">
+                <div class="section-head">
+                  <div>
+                    <span id="scene-badge" class="pill pill-blue">Cảnh 1</span>
+                    <h2 id="scene-heading" style="margin-top: 6px;">Chi tiết cảnh</h2>
+                  </div>
+                  <button type="button" id="btn-delete-scene" class="btn btn-sm btn-danger-outline">Xóa cảnh</button>
+                </div>
+
+                <div class="form-grid-2">
+                  <div>
+                    <label class="field-label" for="scene-title-input">Tên cảnh</label>
+                    <input id="scene-title-input" class="input" type="text" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="scene-kind-select">Loại khung hình mặc định</label>
+                    <select id="scene-kind-select" class="input">
+                      <option value="screen">Quay màn hình thao tác thật</option>
+                      <option value="title-card">Slide mở đầu / nội dung (tự tạo 1080p)</option>
+                      <option value="outro-card">Slide kết thúc thương hiệu Phan Hợp (tự tạo 1080p)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="field-label" for="scene-goal-input">Mục tiêu cảnh quay</label>
+                <input id="scene-goal-input" class="input" type="text" />
+
+                <label class="field-label" for="scene-guide-input">Hướng dẫn thao tác khi quay</label>
+                <textarea id="scene-guide-input" class="input" rows="2"></textarea>
+
+                <label class="field-label" for="scene-narration-input">Lời thuyết minh tiếng Việt</label>
+                <textarea id="scene-narration-input" class="input" rows="4" placeholder="Nhập lời thuyết minh cho cảnh này..."></textarea>
+              </div>
+
+              <!-- Screen Recording + Clip Upload -->
+              <div class="card">
+                <h2>3. Quay màn hình thao tác thật / Tải clip cảnh</h2>
+                <p class="muted">
+                  Khuyến nghị quay Phòng trải nghiệm mô phỏng tại <code>http://localhost:5173/demo/thuvien-qr</code> để không lộ dữ liệu thật. Quay lại cảnh này sẽ chỉ thay thế riêng cảnh đang chọn.
+                </p>
+
+                <div class="btn-row">
+                  <button type="button" id="btn-rec-start" class="btn btn-primary">● Bắt đầu ghi cảnh</button>
+                  <button type="button" id="btn-rec-pause" class="btn btn-outline" disabled>Tạm dừng</button>
+                  <button type="button" id="btn-rec-resume" class="btn btn-outline" disabled>Tiếp tục</button>
+                  <button type="button" id="btn-rec-stop" class="btn btn-danger" disabled>■ Dừng &amp; Lưu cảnh</button>
+                  <label class="btn btn-outline file-btn">
+                    Tải clip MP4/WebM có sẵn
+                    <input id="input-upload-clip" type="file" accept="video/mp4,video/webm,.mp4,.webm" hidden />
+                  </label>
+                </div>
+
+                <div id="rec-status" class="status-line">Chưa bắt đầu ghi hình.</div>
+
+                <div class="checkbox-row">
+                  <input id="scene-use-clip-audio" type="checkbox" />
+                  <label for="scene-use-clip-audio">Sử dụng âm thanh gốc của clip (chỉ áp dụng khi cảnh không có file giọng đọc riêng)</label>
+                </div>
+
+                <div id="scene-clip-preview-wrap" class="media-preview hidden">
+                  <div class="video-stage">
+                    <video id="scene-clip-video" controls playsinline></video>
+                    <div id="scene-subtitle-preview" class="subtitle-overlay hidden"></div>
+                  </div>
+                  <p id="scene-clip-meta" class="muted"></p>
+                </div>
+              </div>
+
+              <!-- AI Vietnamese TTS + Mic + Upload Fallback -->
+              <div class="card">
+                <h2>4. Giọng đọc AI tiếng Việt &amp; Phương án dự phòng</h2>
+                <p class="muted">
+                  Sử dụng Microsoft Edge Neural TTS miễn phí (cần Internet, không cam kết ổn định vô thời hạn). Nếu TTS gặp sự cố, bạn có thể thu âm micro trực tiếp hoặc tải file MP3/WAV/M4A.
+                </p>
+
+                <div class="form-grid-3">
+                  <div>
+                    <label class="field-label" for="voice-select">Giọng đọc tiếng Việt</label>
+                    <select id="voice-select" class="input">
+                      <option value="vi-VN-HoaiMyNeural">Nữ – Hoài My (vi-VN-HoaiMyNeural)</option>
+                      <option value="vi-VN-NamMinhNeural">Nam – Nam Minh (vi-VN-NamMinhNeural)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="rate-select">Tốc độ đọc</label>
+                    <select id="rate-select" class="input">
+                      <option value="-15%">Chậm (-15%)</option>
+                      <option value="-5%">Hơi chậm (-5%)</option>
+                      <option value="+0%" selected>Bình thường (0%)</option>
+                      <option value="+10%">Hơi nhanh (+10%)</option>
+                      <option value="+20%">Nhanh (+20%)</option>
+                    </select>
+                  </div>
+                  <div class="align-end">
+                    <button type="button" id="btn-generate-tts" class="btn btn-primary btn-block">
+                      Tạo / Tạo lại giọng đọc AI
+                    </button>
+                  </div>
+                </div>
+
+                <div class="btn-row" style="margin-top: 12px;">
+                  <button type="button" id="btn-mic-start" class="btn btn-outline">🎙 Thu âm bằng micro</button>
+                  <button type="button" id="btn-mic-stop" class="btn btn-danger" disabled>■ Dừng &amp; Lưu thu âm</button>
+                  <label class="btn btn-outline file-btn">
+                    Tải file âm thanh (MP3/WAV/M4A)
+                    <input id="input-upload-audio" type="file" accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a" hidden />
+                  </label>
+                </div>
+
+                <div id="audio-preview-wrap" class="media-preview hidden">
+                  <audio id="scene-audio-player" controls></audio>
+                  <p id="scene-audio-meta" class="muted"></p>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 2: Subtitles -->
+            <section id="tab-subtitles" class="tab-panel hidden">
+              <div class="card">
+                <div class="section-head">
+                  <div>
+                    <h2>5. Quản lý phụ đề tiếng Việt (SRT &amp; ASS)</h2>
+                    <p class="muted">
+                      Phụ đề tạo tự động chỉ là bản nháp. Vui lòng kiểm tra dấu tiếng Việt, độ dài tối đa 2 dòng và mốc thời gian trước khi xuất video.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button type="button" id="btn-generate-subtitles" class="btn btn-primary">
+                    Tạo phụ đề nháp từ lời thuyết minh &amp; âm thanh
+                  </button>
+                  <button type="button" id="btn-add-subtitle" class="btn btn-outline">+ Thêm dòng phụ đề</button>
+                  <button type="button" id="btn-save-subtitles" class="btn btn-success">Lưu phụ đề (.SRT &amp; .ASS)</button>
+                </div>
+
+                <div class="checkbox-row">
+                  <input id="project-burn-subtitles" type="checkbox" checked />
+                  <label for="project-burn-subtitles">Chèn (burn) phụ đề tiếng Việt trực tiếp vào video MP4 khi xuất</label>
+                </div>
+
+                <div id="subtitle-download-links" class="btn-row hidden" style="margin-top: 8px;"></div>
+
+                <div class="table-wrap">
+                  <table class="sub-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 50px;">#</th>
+                        <th style="width: 110px;">Bắt đầu (s)</th>
+                        <th style="width: 110px;">Kết thúc (s)</th>
+                        <th>Nội dung phụ đề tiếng Việt (tối đa 2 dòng)</th>
+                        <th style="width: 70px;">Xóa</th>
+                      </tr>
+                    </thead>
+                    <tbody id="subtitle-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 3: Preview & Export MP4 -->
+            <section id="tab-export" class="tab-panel hidden">
+              <div class="card">
+                <h2>6. Nhạc nền &amp; Cấu hình xuất MP4 Full HD</h2>
+                <p class="muted">
+                  Chỉ sử dụng nhạc nền hợp pháp / miễn phí bản quyền do bạn cung cấp. Thông số xuất chuẩn:
+                  <strong>MP4 • H.264 • AAC • 1920×1080 • 30 FPS • 16:9 • yuv420p • faststart</strong>.
+                </p>
+
+                <div class="form-grid-2" style="margin-top: 12px;">
+                  <div>
+                    <label class="field-label">Tải lên nhạc nền (MP3/WAV/M4A)</label>
+                    <label class="btn btn-outline file-btn">
+                      Chọn file nhạc nền hợp pháp
+                      <input id="input-upload-bgm" type="file" accept="audio/mpeg,audio/wav,audio/mp4,.mp3,.wav,.m4a" hidden />
+                    </label>
+                    <p id="bgm-status" class="muted" style="margin-top: 6px;">Chưa có nhạc nền.</p>
+                  </div>
+                  <div>
+                    <label class="field-label" for="bgm-volume-range">
+                      Âm lượng nhạc nền: <strong id="bgm-volume-label">14%</strong> (khuyến nghị 10%–18% để rõ giọng đọc)
+                    </label>
+                    <input id="bgm-volume-range" type="range" min="3" max="40" value="14" class="range-input" />
+                  </div>
+                </div>
+
+                <div class="export-action-box">
+                  <button type="button" id="btn-export-mp4" class="btn btn-primary btn-lg">
+                    ▶ Xuất video MP4 Full HD (1920×1080 • 30 FPS)
+                  </button>
+                </div>
+
+                <div id="export-progress-wrap" class="progress-wrap hidden">
+                  <div class="progress-track">
+                    <div id="export-progress-bar" class="progress-bar" style="width: 0%"></div>
+                  </div>
+                  <p id="export-progress-text" class="status-line"></p>
+                </div>
+
+                <div id="export-probe-box" class="probe-box hidden"></div>
+
+                <div id="export-player-wrap" class="media-preview hidden">
+                  <h3>Xem trước video MP4 thành phẩm</h3>
+                  <video id="export-video-player" controls playsinline></video>
+                  <div id="export-files-list" class="export-files-list"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

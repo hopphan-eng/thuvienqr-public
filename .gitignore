@@ -31,3 +31,6 @@ Thumbs.db
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Local Video Studio workspace (clips, audio, exports, draft projects)
+tools/video-studio/workspace/
