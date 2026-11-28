@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink, KeyRound } from 'lucide-react';
 import { CATEGORY_LABELS, STATUS_STYLES } from '../data/products';
 import type { Product } from '../types/product';
 
@@ -47,7 +47,12 @@ export function ProductCard({ product }: ProductCardProps) {
           {product.shortDescription}
         </p>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
+        <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <KeyRound className="h-3.5 w-3.5 shrink-0 text-blue-600" aria-hidden="true" />
+          <span>{product.accessRequirement}</span>
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
           {canLaunchExternal && product.websiteUrl ? (
             <>
               <a

@@ -7,11 +7,17 @@ export type ProductCategory =
   | 'games'
   | 'other';
 
-export type ProductStatus = 'active' | 'developing' | 'coming_soon';
+export type ProductStatus = 'active' | 'refining' | 'developing' | 'coming_soon';
 
 export interface ProductInternalLink {
   label: string;
   to: string;
+}
+
+export interface ProductScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
 export interface Product {
@@ -20,10 +26,13 @@ export interface Product {
   name: string;
   shortDescription: string;
   description: string;
+  problemSolved: string;
   category: ProductCategory;
   image: string;
+  screenshots: ProductScreenshot[];
   status: ProductStatus;
   statusLabel: string;
+  accessRequirement: string;
   websiteUrl: string | null;
   allowExternalAccess: boolean;
   primaryCtaLabel: string;
@@ -32,7 +41,8 @@ export interface Product {
   displayOrder: number;
   featured: boolean;
   targetUsers: string[];
-  highlights?: string[];
+  verifiedFeatures: string[];
+  usageGuide: string[];
   developmentDirection?: string;
   sampleContentNote?: string;
   statusNote?: string;

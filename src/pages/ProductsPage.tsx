@@ -14,7 +14,8 @@ type StatusFilter = 'all' | ProductStatus;
 
 const STATUS_FILTERS: { id: StatusFilter; label: string }[] = [
   { id: 'all', label: 'Tất cả trạng thái' },
-  { id: 'active', label: 'Đã có ứng dụng / website' },
+  { id: 'active', label: 'Đang hoạt động' },
+  { id: 'refining', label: 'Đang hoàn thiện' },
   { id: 'developing', label: 'Đang phát triển' },
 ];
 

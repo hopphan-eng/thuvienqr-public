@@ -1,13 +1,20 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
+  Camera,
   CheckCircle2,
   ExternalLink,
   Info,
+  KeyRound,
   Layers,
   Sparkles,
+  Target,
   Users,
+  X,
+  ZoomIn,
 } from 'lucide-react';
 import {
   CATEGORY_LABELS,
@@ -23,10 +30,12 @@ import {
 import { SectionHeader } from '../components/SectionHeader';
 import { NotFoundPage } from './NotFoundPage';
 import { usePageMeta } from '../hooks/usePageMeta';
+import type { ProductScreenshot } from '../types/product';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const product = slug ? getProductBySlug(slug) : undefined;
+  const [lightboxShot, setLightboxShot] = useState<ProductScreenshot | null>(null);
 
   usePageMeta({
     title: product ? product.name : 'Không tìm thấy sản phẩm',
@@ -76,6 +85,11 @@ export function ProductDetailPage() {
 
               <p className="mt-4 text-base leading-relaxed text-slate-600">{product.description}</p>
 
+              <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700">
+                <KeyRound className="h-3.5 w-3.5 shrink-0 text-blue-600" aria-hidden="true" />
+                Điều kiện truy cập: {product.accessRequirement}
+              </p>
+
               <div className="mt-6 flex flex-wrap gap-3">
                 {canLaunchExternal && product.websiteUrl ? (
                   <a
@@ -90,8 +104,18 @@ export function ProductDetailPage() {
                 ) : (
                   <span className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-800">
                     <Info className="h-4 w-4" aria-hidden="true" />
-                    Đang hoàn thiện – Chưa mở truy cập công khai
+                    Đang phát triển – Chưa mở truy cập công khai
                   </span>
+                )}
+
+                {isLibraryProduct && (
+                  <Link
+                    to="/demo/thuvien-qr"
+                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+                  >
+                    Mở Phòng trải nghiệm
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                 )}
 
                 <Link
@@ -116,38 +140,123 @@ export function ProductDetailPage() {
         </div>
       </section>
 
-      {/* Main Details */}
+      {/* Main 6 Standardized Sections */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-8">
-            {product.statusNote && (
-              <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 text-sm text-blue-950">
-                <div className="flex items-start gap-3">
-                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
-                  <div>
-                    <p className="font-semibold">Thông tin trạng thái hiện tại</p>
-                    <p className="mt-1 leading-relaxed text-blue-900">{product.statusNote}</p>
+            {/* 1. Mục đích và vấn đề giáo dục cần giải quyết */}
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <Target className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h2 className="text-xl font-bold text-slate-900">
+                  Mục đích &amp; vấn đề giáo dục cần giải quyết
+                </h2>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+                {product.problemSolved}
+              </p>
+            </div>
+
+            {/* 3. Chức năng thực tế đã hoàn thành */}
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+              <h2 className="text-xl font-bold text-slate-900">
+                Chức năng thực tế đã xác minh trên ứng dụng
+              </h2>
+              <ul className="mt-5 space-y-3">
+                {product.verifiedFeatures.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-slate-700"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 4. Hình ảnh giao diện thật của ứng dụng */}
+            {product.screenshots.length > 0 && (
+              <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-xs sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
+                      <Camera className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h2 className="text-xl font-bold text-slate-900">
+                        Hình ảnh giao diện thực tế
+                      </h2>
+                      <p className="text-xs text-slate-500">
+                        Ảnh chụp trực tiếp từ ứng dụng đang chạy (bấm vào ảnh để xem phóng lớn)
+                      </p>
+                    </div>
                   </div>
+                </div>
+
+                <div
+                  className={`mt-5 grid gap-5 ${product.screenshots.length > 1 ? 'md:grid-cols-2' : 'grid-cols-1'}`}
+                >
+                  {product.screenshots.map((shot) => (
+                    <figure
+                      key={shot.src}
+                      className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setLightboxShot(shot)}
+                        aria-label={`Xem phóng lớn: ${shot.caption}`}
+                        className="group relative block w-full cursor-pointer overflow-hidden bg-slate-100 text-left"
+                      >
+                        <img
+                          src={shot.src}
+                          alt={shot.alt}
+                          loading="lazy"
+                          className="aspect-16/10 w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-slate-900/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
+                          <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                          Phóng lớn
+                        </span>
+                      </button>
+                      <figcaption className="border-t border-slate-200/80 px-4 py-3 text-xs leading-relaxed text-slate-600">
+                        {shot.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
                 </div>
               </div>
             )}
 
-            {product.highlights && product.highlights.length > 0 && (
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
-                <h2 className="text-xl font-bold text-slate-900">Điểm nổi bật &amp; phạm vi hỗ trợ</h2>
-                <ul className="mt-5 space-y-3">
-                  {product.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+            {/* 5. Hướng dẫn trải nghiệm và cách sử dụng */}
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <BookOpen className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h2 className="text-xl font-bold text-slate-900">
+                  Hướng dẫn trải nghiệm &amp; cách sử dụng
+                </h2>
               </div>
-            )}
+              <ol className="mt-5 space-y-3">
+                {product.usageGuide.map((step, index) => (
+                  <li
+                    key={step}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-slate-700"
+                  >
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
             {product.developmentDirection && (
               <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
@@ -168,8 +277,28 @@ export function ProductDetailPage() {
             )}
           </div>
 
-          {/* Right Sidebar */}
+          {/* Right Sidebar: Section 2 (Đối tượng), Section 6 (Trạng thái & Truy cập), Links */}
           <aside className="space-y-6 lg:col-span-4">
+            {/* 6. Trạng thái hiện tại & điều kiện truy cập */}
+            <div className="rounded-3xl border border-blue-200 bg-blue-50/60 p-6">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-slate-900">Trạng thái hiện tại</h2>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusStyle.badgeClass}`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${statusStyle.dotClass}`} />
+                  {product.statusLabel}
+                </span>
+              </div>
+              <p className="mt-3 text-xs font-semibold text-blue-800">
+                {product.accessRequirement}
+              </p>
+              {product.statusNote && (
+                <p className="mt-2 text-xs leading-relaxed text-slate-700">{product.statusNote}</p>
+              )}
+            </div>
+
+            {/* 2. Đối tượng sử dụng */}
             <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-xs">
               <div className="flex items-center gap-2 text-slate-900">
                 <Users className="h-5 w-5 text-blue-600" aria-hidden="true" />
@@ -211,14 +340,14 @@ export function ProductDetailPage() {
             <div className="rounded-3xl border border-slate-200/80 bg-slate-50 p-6">
               <h2 className="text-sm font-bold text-slate-900">Kiến trúc độc lập</h2>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                Sản phẩm này vận hành độc lập trong Hệ sinh thái phần mềm giáo dục – Phan Hợp, có
-                ứng dụng và dữ liệu tách biệt với website cổng thông tin trung tâm.
+                Sản phẩm vận hành độc lập trong Hệ sinh thái phần mềm giáo dục – Phan Hợp, có ứng
+                dụng và dữ liệu tách biệt với website cổng thông tin trung tâm.
               </p>
             </div>
           </aside>
         </div>
 
-        {/* Preserved Deep Showcase for Thư viện QR THCS from Phase 2 */}
+        {/* Preserved Deep Showcase for Thư viện QR THCS */}
         {isLibraryProduct && (
           <div className="mt-16 space-y-14 border-t border-blue-100 pt-14">
             <div>
@@ -253,6 +382,7 @@ export function ProductDetailPage() {
                 <img
                   src="/images/librarian-qr-scan.jpg"
                   alt="Minh họa sách gắn tem mã QR, thẻ thư viện và thiết bị quét mã"
+                  loading="lazy"
                   className="aspect-4/3 w-full rounded-2xl border border-blue-100 object-cover"
                 />
               </div>
@@ -342,6 +472,43 @@ export function ProductDetailPage() {
           </div>
         </div>
       </section>
+
+      {/* Fullscreen Lightbox Modal for Real Screenshots */}
+      {lightboxShot && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Xem ảnh chụp giao diện thực tế"
+          onClick={() => setLightboxShot(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+              <p className="text-xs font-semibold text-slate-700 sm:text-sm">
+                {lightboxShot.caption}
+              </p>
+              <button
+                type="button"
+                onClick={() => setLightboxShot(null)}
+                aria-label="Đóng cửa sổ xem ảnh"
+                className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="max-h-[80vh] overflow-auto bg-slate-100 p-2 sm:p-4">
+              <img
+                src={lightboxShot.src}
+                alt={lightboxShot.alt}
+                className="mx-auto w-full rounded-lg border border-slate-200 object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

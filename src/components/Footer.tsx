@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { GraduationCap, Mail, Sparkles } from 'lucide-react';
+import { ExternalLink, GraduationCap, Mail, MessageCircle, Phone, Sparkles } from 'lucide-react';
 import { NAV_ITEMS } from '../constants/navigation';
+import { OFFICIAL_CONTACT } from '../constants/contact';
 import { BRAND } from '../data/ecosystemContent';
 import { getSortedProducts } from '../data/products';
 
@@ -12,7 +13,7 @@ export function Footer() {
     <footer className="border-t border-blue-100 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-5">
+          <div className="space-y-3 lg:col-span-4">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
                 <GraduationCap className="h-5 w-5" aria-hidden="true" />
@@ -64,18 +65,49 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold text-slate-900">Liên hệ</h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Kênh liên hệ chính thức sẽ được cập nhật khi công bố triển khai.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              Trang Liên hệ
-            </Link>
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-semibold text-slate-900">Liên hệ chính thức</h3>
+            <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
+              <li>
+                <a
+                  href={OFFICIAL_CONTACT.primaryEmailHref}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-blue-700"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
+                  <span className="break-all">{OFFICIAL_CONTACT.primaryEmail}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={OFFICIAL_CONTACT.supportEmailHref}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-blue-700"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
+                  <span className="break-all">{OFFICIAL_CONTACT.supportEmail}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={OFFICIAL_CONTACT.phoneHref}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-blue-700"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                  <span>{OFFICIAL_CONTACT.phoneDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={OFFICIAL_CONTACT.zaloHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-medium text-blue-700 transition-colors hover:underline"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Zalo: {OFFICIAL_CONTACT.phoneRaw}</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 

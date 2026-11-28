@@ -3,14 +3,17 @@ import {
   AlertCircle,
   Building2,
   CheckCircle2,
+  ExternalLink,
   Info,
   Mail,
+  MessageCircle,
   MessageSquare,
   Phone,
   Send,
   User,
 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
+import { OFFICIAL_CONTACT } from '../constants/contact';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 interface ContactFormState {
@@ -33,7 +36,7 @@ export function ContactPage() {
   usePageMeta({
     title: 'Liên hệ',
     description:
-      'Trang liên hệ và trao đổi thông tin về các sản phẩm trong Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
+      'Kênh liên hệ chính thức qua Email, Điện thoại và Zalo của Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
   });
 
   const [formData, setFormData] = useState<ContactFormState>(INITIAL_FORM_STATE);
@@ -65,36 +68,119 @@ export function ContactPage() {
         icon={Mail}
         badge="Liên hệ & Trao đổi"
         title="Liên hệ Hệ sinh thái phần mềm giáo dục – Phan Hợp"
-        description="Nếu nhà trường hoặc thầy cô quan tâm đến bất kỳ sản phẩm nào trong hệ sinh thái Phan Hợp, vui lòng tham khảo biểu mẫu bên dưới. Lưu ý: biểu mẫu hiện ở chế độ giao diện minh họa và chưa kết nối máy chủ."
+        description="Nhà trường, giáo viên và đơn vị quan tâm có thể liên hệ trực tiếp qua Email chính, Email hỗ trợ, Điện thoại hoặc Zalo để trao đổi về từng sản phẩm trong hệ sinh thái."
       />
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        {/* Prominent Connection Notice */}
-        <div
-          role="note"
-          className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950 sm:p-5"
-        >
-          <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+        {/* Official Quick Contact Cards */}
+        <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <a
+            href={OFFICIAL_CONTACT.primaryEmailHref}
+            className="group flex flex-col justify-between rounded-2xl border border-blue-200 bg-white p-5 shadow-xs transition-all hover:border-blue-400 hover:shadow-md"
+          >
             <div>
-              <p className="font-semibold">
-                Thông báo: Biểu mẫu liên hệ chưa được kết nối máy chủ
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-blue-700">
+                Email chính
               </p>
-              <p className="mt-1 leading-relaxed text-amber-900">
-                Trang này hiện chỉ hiển thị giao diện biểu mẫu liên hệ. Khi nhấn nút gửi, hệ thống{' '}
-                <strong>không gửi dữ liệu lên máy chủ</strong> và không lưu trữ thông tin bạn nhập.
+              <p className="mt-1 break-all text-sm font-bold text-slate-900">
+                {OFFICIAL_CONTACT.primaryEmail}
               </p>
             </div>
-          </div>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 group-hover:underline">
+              Gửi email chính
+            </span>
+          </a>
+
+          <a
+            href={OFFICIAL_CONTACT.supportEmailHref}
+            className="group flex flex-col justify-between rounded-2xl border border-blue-200 bg-white p-5 shadow-xs transition-all hover:border-blue-400 hover:shadow-md"
+          >
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-600 text-white">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-sky-700">
+                Email hỗ trợ
+              </p>
+              <p className="mt-1 break-all text-sm font-bold text-slate-900">
+                {OFFICIAL_CONTACT.supportEmail}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 group-hover:underline">
+              Gửi email hỗ trợ
+            </span>
+          </a>
+
+          <a
+            href={OFFICIAL_CONTACT.phoneHref}
+            className="group flex flex-col justify-between rounded-2xl border border-emerald-200 bg-white p-5 shadow-xs transition-all hover:border-emerald-400 hover:shadow-md"
+          >
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-emerald-700">
+                Điện thoại trực tiếp
+              </p>
+              <p className="mt-1 text-base font-bold text-slate-900">
+                {OFFICIAL_CONTACT.phoneDisplay}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 group-hover:underline">
+              Gọi điện ngay
+            </span>
+          </a>
+
+          <a
+            href={OFFICIAL_CONTACT.zaloHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col justify-between rounded-2xl border border-blue-200 bg-blue-50/60 p-5 shadow-xs transition-all hover:border-blue-400 hover:bg-blue-50 hover:shadow-md"
+          >
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 text-white">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-blue-700">
+                Zalo hỗ trợ
+              </p>
+              <p className="mt-1 text-base font-bold text-slate-900">
+                {OFFICIAL_CONTACT.phoneRaw}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 group-hover:underline">
+              Mở trò chuyện Zalo
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </a>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Contact Form */}
+          {/* Contact Form (UI-only with explicit notice) */}
           <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7">
-            <h2 className="text-xl font-bold text-slate-900">Biểu mẫu gửi thông tin trao đổi</h2>
+            <h2 className="text-xl font-bold text-slate-900">Biểu mẫu soạn nội dung trao đổi</h2>
             <p className="mt-1.5 text-sm text-slate-600">
-              Nhập thử các trường thông tin cơ bản để xem bố cục biểu mẫu liên hệ dự kiến.
+              Bạn có thể dùng biểu mẫu dưới đây để chuẩn bị nội dung; để gửi trao đổi trực tiếp,
+              vui lòng sử dụng các kênh Email, Điện thoại hoặc Zalo ở phía trên.
             </p>
+
+            <div
+              role="note"
+              className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950 sm:text-sm"
+            >
+              <div className="flex items-start gap-2.5">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+                <p className="leading-relaxed">
+                  <strong>Lưu ý:</strong> Biểu mẫu này hiện <strong>chưa kết nối máy chủ</strong>{' '}
+                  và không tự gửi dữ liệu đi. Để liên hệ nhanh, vui lòng bấm trực tiếp nút{' '}
+                  <strong>Gửi email</strong>, <strong>Gọi điện</strong> hoặc{' '}
+                  <strong>Mở trò chuyện Zalo</strong>.
+                </p>
+              </div>
+            </div>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -195,7 +281,7 @@ export function ContactPage() {
                   required
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Mô tả nhu cầu tìm hiểu, số lượng đầu sách dự kiến hoặc câu hỏi của nhà trường..."
+                  placeholder="Mô tả nhu cầu tìm hiểu, sản phẩm quan tâm hoặc câu hỏi của nhà trường..."
                   className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
@@ -228,11 +314,33 @@ export function ContactPage() {
                   <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
                   <div>
                     <p className="font-semibold">
-                      Biểu mẫu chưa được kết nối — Dữ liệu chưa được gửi đi
+                      Biểu mẫu chưa được kết nối máy chủ — Dữ liệu chưa được gửi đi
                     </p>
                     <p className="mt-1 leading-relaxed text-blue-800">
-                      Cảm ơn bạn đã kiểm thử giao diện liên hệ. Hiện tại chức năng tiếp nhận dữ
-                      liệu từ máy chủ chưa được tích hợp trong phiên bản giới thiệu này.
+                      Vui lòng liên hệ trực tiếp qua{' '}
+                      <a
+                        href={OFFICIAL_CONTACT.primaryEmailHref}
+                        className="font-semibold underline"
+                      >
+                        {OFFICIAL_CONTACT.primaryEmail}
+                      </a>
+                      ,{' '}
+                      <a
+                        href={OFFICIAL_CONTACT.supportEmailHref}
+                        className="font-semibold underline"
+                      >
+                        {OFFICIAL_CONTACT.supportEmail}
+                      </a>{' '}
+                      hoặc Zalo{' '}
+                      <a
+                        href={OFFICIAL_CONTACT.zaloHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline"
+                      >
+                        {OFFICIAL_CONTACT.phoneRaw}
+                      </a>
+                      .
                     </p>
                   </div>
                 </div>
@@ -242,26 +350,68 @@ export function ContactPage() {
 
           {/* Right Info Column */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
-              <h2 className="text-lg font-bold text-slate-900">Thông tin kênh liên hệ chính thức</h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                Địa chỉ đơn vị, hộp thư điện tử và số điện thoại hỗ trợ chính thức sẽ được công bố
-                và cập nhật tại mục này khi hoàn tất thông tin triển khai.
-              </p>
-
-              <div className="mt-5 rounded-2xl border border-dashed border-blue-200 bg-blue-50/50 p-4 text-xs leading-relaxed text-blue-900">
-                Website không hiển thị thông tin liên hệ giả định nhằm đảm bảo tính chính xác cho
-                các trường học và thầy cô khi tra cứu.
-              </div>
+            <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-xs sm:p-8">
+              <h2 className="text-lg font-bold text-slate-900">Thông tin liên hệ trực tiếp</h2>
+              <ul className="mt-4 space-y-3.5 text-sm">
+                <li className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">Email chính</p>
+                    <a
+                      href={OFFICIAL_CONTACT.primaryEmailHref}
+                      className="font-semibold text-blue-700 hover:underline"
+                    >
+                      {OFFICIAL_CONTACT.primaryEmail}
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">Email hỗ trợ</p>
+                    <a
+                      href={OFFICIAL_CONTACT.supportEmailHref}
+                      className="font-semibold text-sky-700 hover:underline"
+                    >
+                      {OFFICIAL_CONTACT.supportEmail}
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-medium text-slate-500">Điện thoại / Zalo</p>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-3">
+                      <a
+                        href={OFFICIAL_CONTACT.phoneHref}
+                        className="font-semibold text-slate-900 hover:text-blue-700"
+                      >
+                        {OFFICIAL_CONTACT.phoneDisplay}
+                      </a>
+                      <a
+                        href={OFFICIAL_CONTACT.zaloHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                      >
+                        Nhắn Zalo
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </li>
+              </ul>
             </div>
 
             <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-xs sm:p-8">
-              <h2 className="text-lg font-bold text-slate-900">Nội dung nhà trường có thể trao đổi</h2>
+              <h2 className="text-lg font-bold text-slate-900">
+                Nội dung nhà trường có thể trao đổi
+              </h2>
               <ul className="mt-4 space-y-3">
                 {[
-                  'Tìm hiểu chi tiết về các sản phẩm trong Hệ sinh thái phần mềm giáo dục – Phan Hợp.',
-                  'Trao đổi nhu cầu áp dụng Thư viện QR THCS, EduTHCS, trò chơi giáo dục hoặc nền tảng học tập số tại trường.',
-                  'Đóng góp ý kiến hoàn thiện sản phẩm và đề xuất các công cụ giáo dục hữu ích cho nhà trường.',
+                  'Tìm hiểu chi tiết về Thư viện QR THCS, Nền tảng học tập số THCS, EduTHCS, Dạy học bằng các trò chơi giáo dục và Scratch HSG.',
+                  'Trao đổi phương án triển khai, phân quyền tài khoản và tập huấn sử dụng cho cán bộ thư viện, giáo viên.',
+                  'Góp ý hoàn thiện giao diện, bổ sung chủ đề giảng dạy và đề xuất công cụ giáo dục phù hợp thực tế nhà trường.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-slate-600">
                     <CheckCircle2
