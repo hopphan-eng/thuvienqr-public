@@ -1,0 +1,17 @@
+# Loại trừ hoàn toàn dữ liệu dự án, media, cache và bí mật khỏi Docker image
+workspace/
+**/workspace/
+.tmp-render/
+*.mp4
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.srt
+*.ass
+.env
+.env.*
+node_modules/
+tests/
+.git/
+*.log

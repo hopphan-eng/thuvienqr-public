@@ -1,0 +1,21 @@
+{$STUDIO_DOMAIN} {
+  encode zstd gzip
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+  }
+
+  request_body {
+    max_size 160MB
+  }
+
+  reverse_proxy video-studio:4321 {
+    header_up X-Forwarded-Proto https
+    transport http {
+      read_timeout 10m
+      write_timeout 10m
+    }
+  }
+}

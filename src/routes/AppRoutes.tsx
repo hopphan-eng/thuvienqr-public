@@ -9,6 +9,7 @@ import { DemoPage } from '../pages/DemoPage';
 import { LibraryDemoRoomPage } from '../pages/LibraryDemoRoomPage';
 import { GuidePage } from '../pages/GuidePage';
 import { ContactPage } from '../pages/ContactPage';
+import { VideoStudioPage } from '../pages/VideoStudioPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 
 export function AppRoutes() {
@@ -20,6 +21,7 @@ export function AppRoutes() {
         <Route path="/ecosystem" element={<EcosystemPage />} />
         <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/:slug" element={<ProductDetailPage />} />
+        <Route path="/video-studio" element={<VideoStudioPage />} />
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/guide" element={<GuidePage />} />

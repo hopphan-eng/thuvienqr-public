@@ -1,0 +1,55 @@
+services:
+  video-studio:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: phanhop-video-studio
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DOCKER=true
+      - HOST=0.0.0.0
+      - PORT=4321
+      - USE_SYSTEM_FFMPEG=true
+      - PYTHON_BIN=python3
+      - TTS_DRIVER=piper
+      - PIPER_MODEL_PATH=/data/models/vi_VN-vais1000-medium.onnx
+      - VIDEO_STUDIO_WORKSPACE_DIR=/data/workspace
+    volumes:
+      - /srv/phanhop-video-studio/models:/data/models:ro
+      - /srv/phanhop-video-studio/workspace:/data/workspace
+    expose:
+      - "4321"
+    mem_limit: 3g
+    cpus: "2.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: phanhop-video-studio-caddy
+    restart: unless-stopped
+    depends_on:
+      - video-studio
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - STUDIO_DOMAIN=${STUDIO_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:

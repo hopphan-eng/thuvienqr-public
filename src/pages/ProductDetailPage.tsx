@@ -53,6 +53,7 @@ export function ProductDetailPage() {
   const canLaunchExternal = Boolean(product.websiteUrl && product.allowExternalAccess);
   const otherProducts = getSortedProducts().filter((item) => item.id !== product.id);
   const isLibraryProduct = product.id === 'thuvien-qr-thcs';
+  const isVideoStudioProduct = product.id === 'video-tao-bai-giang';
   const productVideo = getProductVideo(product.id);
 
   return (
@@ -94,7 +95,15 @@ export function ProductDetailPage() {
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                {canLaunchExternal && product.websiteUrl ? (
+                {isVideoStudioProduct ? (
+                  <Link
+                    to="/video-studio"
+                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+                  >
+                    {product.primaryCtaLabel}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                ) : canLaunchExternal && product.websiteUrl ? (
                   <a
                     href={product.websiteUrl}
                     target="_blank"

@@ -1,23 +1,40 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import ffmpegStatic from 'ffmpeg-static';
-import ffprobeStatic from 'ffprobe-static';
+import {
+  LIMITS,
+  resolveFfmpegBinaries,
+  resolveFontConfig,
+} from './config.mjs';
 import { OFFICIAL_OUTRO_INFO } from './defaultScripts.mjs';
 
-export function getFfmpegPath() {
-  return ffmpegStatic;
+export async function getFfmpegPath() {
+  const { ffmpegPath } = await resolveFfmpegBinaries();
+  return ffmpegPath;
 }
 
-export function getFfprobePath() {
-  return ffprobeStatic?.path ?? null;
+export async function getFfprobePath() {
+  const { ffprobePath } = await resolveFfmpegBinaries();
+  return ffprobePath;
 }
 
-function runProcess(binary, args) {
+function runProcess(binary, args, timeoutMs = LIMITS.renderTimeoutMs) {
   return new Promise((resolve, reject) => {
     const child = spawn(binary, args, { windowsHide: true });
     let stdout = '';
     let stderr = '';
+    let settled = false;
+
+    const timer =
+      timeoutMs > 0
+        ? setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              child.kill('SIGKILL');
+              reject(new Error(`Tiến trình xử lý vượt quá thời gian cho phép (${Math.round(timeoutMs / 1000)}s).`));
+            }
+          }, timeoutMs)
+        : null;
 
     child.stdout.on('data', (chunk) => {
       stdout += chunk.toString();
@@ -25,8 +42,17 @@ function runProcess(binary, args) {
     child.stderr.on('data', (chunk) => {
       stderr += chunk.toString();
     });
-    child.on('error', (err) => reject(err));
+    child.on('error', (err) => {
+      if (timer) clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        reject(err);
+      }
+    });
     child.on('close', (code) => {
+      if (timer) clearTimeout(timer);
+      if (settled) return;
+      settled = true;
       if (code === 0) {
         resolve({ stdout, stderr });
       } else {
@@ -37,20 +63,24 @@ function runProcess(binary, args) {
 }
 
 export async function probeMedia(filePath) {
-  const ffprobePath = getFfprobePath();
+  const ffprobePath = await getFfprobePath();
   if (!ffprobePath) {
-    throw new Error('Không tìm thấy ffprobe-static trong môi trường.');
+    throw new Error('Không tìm thấy FFprobe trong môi trường.');
   }
 
-  const { stdout } = await runProcess(ffprobePath, [
-    '-v',
-    'error',
-    '-print_format',
-    'json',
-    '-show_format',
-    '-show_streams',
-    filePath,
-  ]);
+  const { stdout } = await runProcess(
+    ffprobePath,
+    [
+      '-v',
+      'error',
+      '-print_format',
+      'json',
+      '-show_format',
+      '-show_streams',
+      filePath,
+    ],
+    20000,
+  );
 
   const parsed = JSON.parse(stdout);
   const videoStream = parsed.streams?.find((s) => s.codec_type === 'video');
@@ -143,6 +173,17 @@ function wrapTwoLines(text, maxLineChars = 46) {
   return line2 ? `${line1}\n${line2}` : line1;
 }
 
+function isImageFile(fileName) {
+  return typeof fileName === 'string' && /\.(png|jpe?g|webp)$/i.test(fileName);
+}
+
+const PRESENTATION_THEMES = {
+  'blue-edu': { bg: '0xEFF6FF', accent: '0x2563EB', border: '0xBFDBFE', title: '0x0F172A', body: '0x334155' },
+  'emerald-fresh': { bg: '0xECFDF5', accent: '0x059669', border: '0xA7F3D0', title: '0x064E3B', body: '0x334155' },
+  'warm-amber': { bg: '0xFFFBEB', accent: '0xD97706', border: '0xFDE68A', title: '0x451A03', body: '0x44403C' },
+  'slate-modern': { bg: '0xF1F5F9', accent: '0x0F172A', border: '0xCBD5E1', title: '0x0F172A', body: '0x334155' },
+};
+
 export async function getSceneEffectiveDuration(scene, projectDir) {
   let audioDuration = 0;
   let clipDuration = 0;
@@ -157,7 +198,7 @@ export async function getSceneEffectiveDuration(scene, projectDir) {
     }
   }
 
-  if (scene.clipFile) {
+  if (scene.clipFile && !isImageFile(scene.clipFile)) {
     const clipPath = path.join(projectDir, 'clips', scene.clipFile);
     try {
       const info = await probeMedia(clipPath);
@@ -173,7 +214,7 @@ export async function getSceneEffectiveDuration(scene, projectDir) {
   if (clipDuration > 0) {
     return Number(clipDuration.toFixed(2));
   }
-  return Math.max(4, Number(scene.estimatedSeconds) || 8);
+  return Math.max(4, Number(scene.estimatedSeconds) || 6);
 }
 
 export async function buildDraftSubtitles(project, projectDir) {
@@ -223,6 +264,7 @@ export function serializeSrt(cues) {
 }
 
 export function serializeAss(cues) {
+  const { assFontName } = resolveFontConfig();
   const header = `[Script Info]
 ScriptType: v4.00+
 PlayResX: 1920
@@ -232,7 +274,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Arial,44,&H00FFFFFF,&H000000FF,&H00101828,&H960F172A,1,0,0,0,100,100,0,0,4,2.5,0,2,90,90,48,1
+Style: Default,${assFontName},44,&H00FFFFFF,&H000000FF,&H00101828,&H960F172A,1,0,0,0,100,100,0,0,4,2.5,0,2,90,90,48,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -261,14 +303,8 @@ export async function writeSubtitleFiles(projectDir, cues) {
   return { srtPath, assPath };
 }
 
-function escapeFilterPath(winPath) {
-  return winPath.replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'");
-}
-
-function getFontFile(bold = false) {
-  const boldFont = 'C:/Windows/Fonts/segoeuib.ttf';
-  const regularFont = 'C:/Windows/Fonts/segoeui.ttf';
-  return bold ? boldFont : regularFont;
+function escapeFilterPath(filePath) {
+  return filePath.replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'");
 }
 
 function wrapCardText(text, maxChars = 48) {
@@ -295,8 +331,9 @@ async function renderCardVideo({
   duration,
   outVideoOnlyPath,
 }) {
-  const boldFont = escapeFilterPath(getFontFile(true));
-  const regFont = escapeFilterPath(getFontFile(false));
+  const fonts = resolveFontConfig();
+  const boldFont = escapeFilterPath(fonts.bold);
+  const regFont = escapeFilterPath(fonts.regular);
 
   const badgeFile = path.join(tempDir, `${scene.id}-badge.txt`);
   const titleFile = path.join(tempDir, `${scene.id}-title.txt`);
@@ -322,14 +359,15 @@ async function renderCardVideo({
   await fs.writeFile(titleFile, wrapCardText(titleText, 38), 'utf8');
   await fs.writeFile(bodyFile, bodyText, 'utf8');
 
+  const theme = PRESENTATION_THEMES[project.presentationTheme] || PRESENTATION_THEMES['blue-edu'];
   const fadeOutStart = Math.max(0.2, duration - 0.4);
   const vf = [
-    `drawbox=x=0:y=0:w=1920:h=16:color=0x2563EB:t=fill`,
+    `drawbox=x=0:y=0:w=1920:h=16:color=${theme.accent}:t=fill`,
     `drawbox=x=120:y=160:w=1680:h=740:color=0xFFFFFF@0.96:t=fill`,
-    `drawbox=x=120:y=160:w=1680:h=740:color=0xBFDBFE:t=3`,
-    `drawtext=fontfile='${boldFont}':textfile='${escapeFilterPath(badgeFile)}':fontcolor=0x2563EB:fontsize=30:x=(w-text_w)/2:y=240`,
-    `drawtext=fontfile='${boldFont}':textfile='${escapeFilterPath(titleFile)}':fontcolor=0x0F172A:fontsize=56:line_spacing=14:x=(w-text_w)/2:y=340`,
-    `drawtext=fontfile='${regFont}':textfile='${escapeFilterPath(bodyFile)}':fontcolor=0x334155:fontsize=34:line_spacing=16:x=(w-text_w)/2:y=530`,
+    `drawbox=x=120:y=160:w=1680:h=740:color=${theme.border}:t=3`,
+    `drawtext=fontfile='${boldFont}':textfile='${escapeFilterPath(badgeFile)}':fontcolor=${theme.accent}:fontsize=30:x=(w-text_w)/2:y=240`,
+    `drawtext=fontfile='${boldFont}':textfile='${escapeFilterPath(titleFile)}':fontcolor=${theme.title}:fontsize=56:line_spacing=14:x=(w-text_w)/2:y=340`,
+    `drawtext=fontfile='${regFont}':textfile='${escapeFilterPath(bodyFile)}':fontcolor=${theme.body}:fontsize=34:line_spacing=16:x=(w-text_w)/2:y=530`,
     `fade=t=in:st=0:d=0.35`,
     `fade=t=out:st=${fadeOutStart.toFixed(2)}:d=0.35`,
   ].join(',');
@@ -339,7 +377,7 @@ async function renderCardVideo({
     '-f',
     'lavfi',
     '-i',
-    `color=c=0xEFF6FF:s=1920x1080:r=30:d=${duration.toFixed(2)}`,
+    `color=c=${theme.bg}:s=1920x1080:r=30:d=${duration.toFixed(2)}`,
     '-vf',
     vf,
     '-c:v',
@@ -361,7 +399,50 @@ async function renderSceneSegment({ ffmpegPath, tempDir, projectDir, project, sc
 
   let hasClipAudio = false;
 
-  if (scene.clipFile) {
+  if (scene.clipFile && isImageFile(scene.clipFile)) {
+    const imgPath = path.join(projectDir, 'clips', scene.clipFile);
+    const fadeOutStart = Math.max(0.2, duration - 0.35);
+    const useZoom = project.transitionEffect === 'zoom-in';
+    const totalFrames = Math.max(30, Math.round(duration * 30));
+
+    const vfParts = useZoom
+      ? [
+          'scale=1920:1080:force_original_aspect_ratio=decrease',
+          'pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0xF8FAFC',
+          `zoompan=z='min(zoom+0.0005,1.08)':d=${totalFrames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1920x1080:fps=30`,
+          'fade=t=in:st=0:d=0.35',
+          `fade=t=out:st=${fadeOutStart.toFixed(2)}:d=0.35`,
+        ]
+      : [
+          'scale=1920:1080:force_original_aspect_ratio=decrease',
+          'pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0xF8FAFC',
+          'fps=30',
+          'fade=t=in:st=0:d=0.35',
+          `fade=t=out:st=${fadeOutStart.toFixed(2)}:d=0.35`,
+        ];
+
+    await runProcess(ffmpegPath, [
+      '-y',
+      '-loop',
+      '1',
+      '-i',
+      imgPath,
+      '-t',
+      duration.toFixed(2),
+      '-vf',
+      vfParts.join(','),
+      '-an',
+      '-c:v',
+      'libx264',
+      '-preset',
+      'fast',
+      '-pix_fmt',
+      'yuv420p',
+      '-r',
+      '30',
+      videoOnlyPath,
+    ]);
+  } else if (scene.clipFile) {
     const clipPath = path.join(projectDir, 'clips', scene.clipFile);
     const clipInfo = await probeMedia(clipPath);
     hasClipAudio = clipInfo.hasAudio;
@@ -410,7 +491,6 @@ async function renderSceneSegment({ ffmpegPath, tempDir, projectDir, project, sc
     });
   }
 
-  // Attach audio: priority -> scene audioFile -> clip audio (if useClipAudio) -> silent track
   if (scene.audioFile) {
     const audioPath = path.join(projectDir, 'audio', scene.audioFile);
     await runProcess(ffmpegPath, [
@@ -496,9 +576,26 @@ async function renderSceneSegment({ ffmpegPath, tempDir, projectDir, project, sc
 }
 
 export async function renderProjectToMp4({ project, projectDir, onProgress }) {
-  const ffmpegPath = getFfmpegPath();
+  const ffmpegPath = await getFfmpegPath();
   if (!ffmpegPath) {
-    throw new Error('Không tìm thấy FFmpeg (ffmpeg-static). Vui lòng kiểm tra cài đặt devDependencies.');
+    throw new Error('Không tìm thấy FFmpeg trong môi trường.');
+  }
+
+  // Kiểm tra giới hạn số cảnh & tổng thời lượng dự kiến
+  if (project.scenes.length > LIMITS.maxScenesPerProject) {
+    throw new Error(
+      `Số cảnh (${project.scenes.length}) vượt quá giới hạn cho phép (${LIMITS.maxScenesPerProject} cảnh).`,
+    );
+  }
+
+  let estimatedTotalDuration = 0;
+  for (const scene of project.scenes) {
+    estimatedTotalDuration += await getSceneEffectiveDuration(scene, projectDir);
+  }
+  if (estimatedTotalDuration > LIMITS.maxVideoDurationSec) {
+    throw new Error(
+      `Tổng thời lượng video (${Math.round(estimatedTotalDuration)}s) vượt quá giới hạn cho phép (${LIMITS.maxVideoDurationSec}s).`,
+    );
   }
 
   const tempDir = path.join(projectDir, '.tmp-render');

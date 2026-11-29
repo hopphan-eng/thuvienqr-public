@@ -1,0 +1,14 @@
+{
+  "name": "phanhop-video-studio",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Local and Docker Video Studio backend for PhanHop Edu",
+  "scripts": {
+    "test": "node --test tests/storageAndTtl.check.mjs tests/aiScriptEngine.check.mjs tests/authAndRateLimit.check.mjs tests/piperTts.check.mjs tests/authOnlineFlow.check.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.782.0",
+    "@aws-sdk/s3-request-presigner": "^3.782.0"
+  }
+}

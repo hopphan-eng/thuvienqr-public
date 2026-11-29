@@ -93,6 +93,18 @@ export const PRODUCT_VIDEOS: Record<string, VideoItem> = {
     sourceType: 'none',
     durationHint: 'Full HD 16:9',
   },
+  'video-tao-bai-giang': {
+    id: 'video-tao-bai-giang-intro',
+    badgeLabel: 'Video giới thiệu sản phẩm',
+    title: 'Giới thiệu Video tạo bài giảng – Trợ lý AI sáng tạo video miễn phí',
+    description:
+      'Minh họa quy trình 7 bước biến ý tưởng tiếng Việt thành video bài giảng MP4 Full HD có giọng đọc tiếng Việt và phụ đề tự động.',
+    posterImage: '/images/screenshots/video-tao-bai-giang-real.png',
+    posterAlt: 'Khung đại diện video giới thiệu Video tạo bài giảng',
+    status: 'preparing',
+    sourceType: 'none',
+    durationHint: 'Dự kiến 2 phút • Full HD 16:9',
+  },
 };
 
 export function getProductVideo(productId: string): VideoItem | undefined {

@@ -147,7 +147,7 @@ export function HomePage() {
             className="hidden h-px w-16 bg-gradient-to-r from-transparent to-blue-300 sm:block"
           />
           <h2 className="text-center font-heading text-xl font-extrabold text-[#0F294A] sm:text-2xl">
-            5 Sản phẩm tiêu biểu của {BRAND.fullName}
+            {allProducts.length} Sản phẩm tiêu biểu của {BRAND.fullName}
           </h2>
           <span
             aria-hidden="true"
@@ -155,7 +155,7 @@ export function HomePage() {
           />
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {allProducts.map((product) => (
             <ProductCard key={product.id} product={product} variant="compact" />
           ))}

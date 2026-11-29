@@ -301,6 +301,59 @@ export const PRODUCTS: Product[] = [
       { label: 'Xem Nền tảng học tập số THCS (đã có Phòng thực hành Scratch)', to: '/products/nen-tang-hoc-tap-so-thcs' },
     ],
   },
+  {
+    id: 'video-tao-bai-giang',
+    slug: 'video-tao-bai-giang',
+    name: 'Video tạo bài giảng',
+    shortDescription:
+      'Trợ lý AI sáng tạo video bài giảng miễn phí 100% tiếng Việt: nhập ý tưởng, tự chia cảnh, thêm hình ảnh, giọng đọc tiếng Việt, phụ đề và xuất MP4 Full HD.',
+    description:
+      'Video tạo bài giảng là công cụ thuộc hệ sinh thái PhanHop Edu giúp giáo viên không chuyên công nghệ tự tạo video bài giảng và hướng dẫn phần mềm chỉ bằng cách mô tả yêu cầu bằng tiếng Việt. Hệ thống hỗ trợ tự động viết kịch bản 4–10 phần, chỉnh sửa từng cảnh, thêm hình ảnh/quay màn hình, tạo giọng đọc tiếng Việt miễn phí, chèn phụ đề và xuất video MP4 sắc nét.',
+    problemSolved:
+      'Giúp giáo viên tiết kiệm hàng giờ dựng phim thủ công phức tạp, không cần mua phần mềm trả phí hay nhập API key AI, vẫn có thể tạo video bài giảng sinh động, rõ chữ, rõ tiếng cho học sinh.',
+    category: 'learning',
+    image: '/images/screenshots/video-tao-bai-giang-real.png',
+    screenshots: [
+      {
+        src: '/images/screenshots/video-tao-bai-giang-real.png',
+        alt: 'Ảnh chụp giao diện thật Video tạo bài giảng – PhanHop Edu',
+        caption:
+          'Giao diện thật Video tạo bài giảng (100% tiếng Việt, ô nhập ý tưởng tự do "Bạn muốn tạo video gì?", 14 nhóm nhu cầu gợi ý và quy trình 7 bước đơn giản).',
+      },
+    ],
+    status: 'refining',
+    statusLabel: 'Bản thử nghiệm',
+    accessRequirement: 'Miễn phí mặc định • Không cần API key (đang kết nối máy chủ trực tuyến)',
+    websiteUrl: null,
+    allowExternalAccess: false,
+    primaryCtaLabel: 'Mở Video tạo bài giảng',
+    detailCtaLabel: 'Xem chi tiết',
+    detailUrl: '/products/video-tao-bai-giang',
+    displayOrder: 6,
+    featured: true,
+    targetUsers: [
+      'Giáo viên các cấp muốn tạo video bài giảng nhanh',
+      'Nhà trường & tổ chuyên môn làm video hướng dẫn, giới thiệu',
+      'Học sinh và người sáng tạo nội dung giáo dục',
+    ],
+    verifiedFeatures: [
+      'Nhập ý tưởng tự do bằng tiếng Việt ("Bạn muốn tạo video gì?") kèm 14 nhóm gợi ý nhu cầu đa mục đích.',
+      'Tự động phân tích, tạo kịch bản 4–10 phần chuẩn cấu trúc, cho phép sửa và tạo lại riêng từng phần mà không ảnh hưởng phần khác.',
+      'Quy trình 7 bước dễ hiểu: thêm hình ảnh có sẵn, quay màn hình trực tiếp, tạo trang chữ tự động, thêm lời thuyết minh, phụ đề tiếng Việt và nhạc nền.',
+      'Hỗ trợ giọng đọc tiếng Việt miễn phí (đang chuẩn bị ưu tiên Piper TTS offline cho bản trực tuyến ổn định hơn, kết hợp thu âm micro hoặc tải file ghi âm sẵn).',
+      'Xuất video MP4 Full HD (1920×1080) hoàn chỉnh, chế độ miễn phí mặc định, không tự động gọi API trả phí.',
+    ],
+    usageGuide: [
+      'Bấm nút "Mở Video tạo bài giảng" để truy cập khu vực công cụ tại /video-studio.',
+      'Khi máy chủ trực tuyến được kích hoạt, giáo viên chỉ cần nhập mô tả bài giảng bằng tiếng Việt và làm theo 7 bước hướng dẫn trên màn hình.',
+      'Trong thời gian chờ kích hoạt máy chủ trực tuyến, giáo viên vẫn có thể chạy đầy đủ phiên bản cục bộ miễn phí trên máy tính Windows.',
+    ],
+    statusNote:
+      'Giao diện và chức năng cốt lõi đã kiểm thử thực tế thành công trên Windows. Bản trực tuyến kết nối qua API_BASE_URL và sẽ mở vận hành ngay khi hoàn tất triển khai máy chủ xử lý video riêng (G11.5).',
+    relatedInternalLinks: [
+      { label: 'Mở khu vực Video tạo bài giảng (/video-studio)', to: '/video-studio' },
+    ],
+  },
 ];
 
 export function getSortedProducts(): Product[] {
